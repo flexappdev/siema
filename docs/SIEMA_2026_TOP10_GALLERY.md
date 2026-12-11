@@ -26,6 +26,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-04-07 · Cybersecurity and safety** · Project Glasswing gives vetted partners access for defensive security. [Anthropic](https://www.anthropic.com/project/glasswing)
 
+## 05. A MILLION TOKENS
+
+![A MILLION TOKENS](../public/siema/top100/2026/05-deepseek-v4.webp)
+
+**2026-04-24 · Open models** · DeepSeek V4 Preview offers million-token context. [DeepSeek](https://deepseek.com/en/news/v4-preview/)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)

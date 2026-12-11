@@ -60,6 +60,20 @@
       "reused": false
     },
     {
+      "title": "A MILLION TOKENS",
+      "deck": "DeepSeek V4 Preview offers million-token context.",
+      "scene": "A coherent archive room, a comically long continuous paper ribbon from a lot of files unfurling neatly into an ordinary blue notebook on one reading table, restrained traditional architectural textures.",
+      "quote": "The reading list just got longer.",
+      "slug": "deepseek-v4",
+      "date": "2026-04-24",
+      "pub": "DeepSeek",
+      "url": "https://deepseek.com/en/news/v4-preview/",
+      "section": "Open models",
+      "n": 5,
+      "imageFile": "public/siema/top100/2026/05-deepseek-v4.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",
