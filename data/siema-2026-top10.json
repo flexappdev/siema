@@ -116,6 +116,20 @@
       "reused": false
     },
     {
+      "title": "ANTHROPIC PRICES ITS IPO",
+      "deck": "The AI lab announces the terms of its initial public offering.",
+      "scene": "One sober exchange-floor architecture scene, a large ledger book and a brass bell on the same foreground desk. No charts, invented numbers, promotional messaging or investment promises.",
+      "quote": "The spreadsheet finally got a ticker.",
+      "slug": "anthropic-ipo",
+      "date": "2026-11-18",
+      "pub": "Anthropic",
+      "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+      "section": "Business and capital",
+      "n": 9,
+      "imageFile": "public/siema/top100/2026/09-anthropic-ipo.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",
