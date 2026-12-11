@@ -1,0 +1,34 @@
+{
+  "year": 2026,
+  "edition": "provisional-2026-12-11",
+  "ordering": "chronological",
+  "paintings": [
+    {
+      "title": "RUBIN ARRIVES",
+      "deck": "NVIDIA introduces six chips designed to work as one platform.",
+      "scene": "One rack-scale Rubin-class AI supercomputer in a large engineering hall, simplified cutaway with six individual silicon components indicated by simple blue connecting lines. No detailed schematics or fake specifications.",
+      "quote": "Six chips. One very busy rack.",
+      "slug": "nvidia-rubin",
+      "date": "2026-01-05",
+      "pub": "NVIDIA",
+      "url": "https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer",
+      "section": "Chips and compute",
+      "n": 1,
+      "imageFile": "public/siema/top100/2026/01-nvidia-rubin.webp",
+      "reused": false
+    },
+    {
+      "n": 10,
+      "title": "AI FINDS A DISTANT DOT",
+      "slug": "ai-finds-a-distant-dot",
+      "date": "2026-12-08",
+      "pub": "Anthropic",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "section": "Science",
+      "deck": "A dwarf-planet candidate in public telescope data.",
+      "quote": "The sky keeps its receipts.",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp",
+      "reused": true
+    }
+  ]
+}
