@@ -87,9 +87,44 @@
       "firstSeenAt": "2026-12-11T09:24:09+00:00",
       "topicFingerprint": "2026-12-09-uk-cma-whatsapp-ai-agents",
       "status": "published"
+    },
+    {
+      "title": "BANKS SET GUARDRAILS",
+      "topic": "The Reserve Bank of India published principles-based guidance on responsible AI adoption in the financial sector.",
+      "sourceUrl": "https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13782",
+      "sourcePublisher": "Reserve Bank of India",
+      "firstSeenAt": "2026-12-11T09:25:06+00:00",
+      "topicFingerprint": "2026-12-10-rbi-responsible-ai-guidance-finance",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0925-banks-set-guardrails",
+      "slug": "banks-set-guardrails",
+      "title": "BANKS SET GUARDRAILS",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-25_banks-set-guardrails.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "The Reserve Bank of India published principles-based guidance on responsible AI adoption in the financial sector.",
+      "tags": [
+        "AI",
+        "India",
+        "Governance"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:25:06+00:00",
+      "timezone": "Europe/London",
+      "topic": "The Reserve Bank of India published principles-based guidance on responsible AI adoption in the financial sector.",
+      "quote": "Trust, but keep the audit trail.",
+      "sourceUrl": "https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13782",
+      "sourcePublisher": "Reserve Bank of India",
+      "sourcePublishedAt": "2026-12-10",
+      "topicFingerprint": "2026-12-10-rbi-responsible-ai-guidance-finance",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-25_banks-set-guardrails.webp",
+      "prompt": "A single architectural cutaway through a Mumbai bank, with one blue paper trail passing through human review at a desk before reaching a service counter. No branded logos, no monetary numbers. Under the main headline, include this exact short handwritten factual deck: 'India’s central bank publishes responsible AI guidance.'. Keep it visibly secondary to the headline, no other legible words beyond requested title, deck, quote and signature."
+    },
     {
       "id": "2026-12-11-0924-who-gets-in",
       "slug": "who-gets-in",
