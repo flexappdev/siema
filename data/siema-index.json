@@ -96,9 +96,44 @@
       "firstSeenAt": "2026-12-11T09:25:06+00:00",
       "topicFingerprint": "2026-12-10-rbi-responsible-ai-guidance-finance",
       "status": "published"
+    },
+    {
+      "title": "CRASH BEFORE YOU BUILD",
+      "topic": "Mistral introduced Crash Dynamics, a physics model that predicts how vehicle designs behave in simulated frontal crashes.",
+      "sourceUrl": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "sourcePublisher": "Mistral AI",
+      "firstSeenAt": "2026-12-11T09:26:14+00:00",
+      "topicFingerprint": "2026-12-03-mistral-crash-dynamics",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0926-crash-before-you-build",
+      "slug": "crash-before-you-build",
+      "title": "CRASH BEFORE YOU BUILD",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-26_crash-before-you-build.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "Mistral introduced Crash Dynamics, a physics model that predicts how vehicle designs behave in simulated frontal crashes.",
+      "tags": [
+        "AI",
+        "Engineering",
+        "Simulation"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:26:14+00:00",
+      "timezone": "Europe/London",
+      "topic": "Mistral introduced Crash Dynamics, a physics model that predicts how vehicle designs behave in simulated frontal crashes.",
+      "quote": "Better a bent mesh than a bumper.",
+      "sourceUrl": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "sourcePublisher": "Mistral AI",
+      "sourcePublishedAt": "2026-12-03",
+      "topicFingerprint": "2026-12-03-mistral-crash-dynamics",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-26_crash-before-you-build.webp",
+      "prompt": "One automotive safety lab with a car in wireframe and soft blue stress shading superimposed directly over the same car. No person is hurt. Scientific editorial illustration, no panels. Under the main headline, include this exact short handwritten factual deck: 'Mistral models frontal crashes before the physical test.'. Keep it visibly secondary to the headline, no other legible words beyond requested title, deck, quote and signature."
+    },
     {
       "id": "2026-12-11-0925-banks-set-guardrails",
       "slug": "banks-set-guardrails",
