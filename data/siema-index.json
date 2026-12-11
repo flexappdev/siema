@@ -78,9 +78,44 @@
       "firstSeenAt": "2026-12-11T09:23:15+00:00",
       "topicFingerprint": "2026-12-10-black-forest-labs-mimic-robotics",
       "status": "published"
+    },
+    {
+      "title": "WHO GETS IN?",
+      "topic": "The UK Competition and Markets Authority opened an investigation into whether Meta restricted third-party AI agents on WhatsApp. It has not made an infringement finding.",
+      "sourceUrl": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+      "sourcePublisher": "Competition and Markets Authority",
+      "firstSeenAt": "2026-12-11T09:24:09+00:00",
+      "topicFingerprint": "2026-12-09-uk-cma-whatsapp-ai-agents",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0924-who-gets-in",
+      "slug": "who-gets-in",
+      "title": "WHO GETS IN?",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-24_who-gets-in.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "The UK Competition and Markets Authority opened an investigation into whether Meta restricted third-party AI agents on WhatsApp. It has not made an infringement finding.",
+      "tags": [
+        "AI",
+        "UK",
+        "Competition"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:24:09+00:00",
+      "timezone": "Europe/London",
+      "topic": "The UK Competition and Markets Authority opened an investigation into whether Meta restricted third-party AI agents on WhatsApp. It has not made an infringement finding.",
+      "quote": "An open door beats a chatbot.",
+      "sourceUrl": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+      "sourcePublisher": "Competition and Markets Authority",
+      "sourcePublishedAt": "2026-12-09",
+      "topicFingerprint": "2026-12-09-uk-cma-whatsapp-ai-agents",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-24_who-gets-in.webp",
+      "prompt": "A London station entrance as a visual metaphor for access to a messaging platform; one ticket barrier, a phone silhouette and a regulator inspecting the gate. Treat as an investigation, not a finding. No logos. Under the main headline, include this exact short handwritten factual deck: 'UK opens a WhatsApp AI competition inquiry.'. Keep it visibly secondary to the headline, no other legible words beyond requested title, deck, quote and signature."
+    },
     {
       "id": "2026-12-11-0923-from-pixels-to-pallets",
       "slug": "from-pixels-to-pallets",
