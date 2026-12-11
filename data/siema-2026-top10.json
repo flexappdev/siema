@@ -18,6 +18,20 @@
       "reused": false
     },
     {
+      "title": "CLAUDE GOES TO WORK",
+      "deck": "Claude Cowork brings agent-style work to the desktop.",
+      "scene": "One architectural creative studio desk with a laptop, paper folders and a blue sketched path that organizes once-messy paper into one tidy stack. A human retains control. No fake UI details.",
+      "quote": "Finally, a coworker who likes filing.",
+      "slug": "claude-cowork",
+      "date": "2026-01-12",
+      "pub": "Anthropic",
+      "url": "https://www.anthropic.com/news/introducing-anthropic-labs",
+      "section": "Agents at work",
+      "n": 2,
+      "imageFile": "public/siema/top100/2026/02-claude-cowork.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",

@@ -8,6 +8,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-01-05 · Chips and compute** · NVIDIA introduces six chips designed to work as one platform. [NVIDIA](https://nvidianews.nvidia.com/news/rubin-platform-ai-supercomputer)
 
+## 02. CLAUDE GOES TO WORK
+
+![CLAUDE GOES TO WORK](../public/siema/top100/2026/02-claude-cowork.webp)
+
+**2026-01-12 · Agents at work** · Claude Cowork brings agent-style work to the desktop. [Anthropic](https://www.anthropic.com/news/introducing-anthropic-labs)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)
