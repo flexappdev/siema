@@ -46,6 +46,20 @@
       "reused": false
     },
     {
+      "title": "SECURITY BEHIND GLASS",
+      "deck": "Project Glasswing gives vetted partners access for defensive security.",
+      "scene": "A controlled, modern glass-walled lab around an archive of blue server racks, two recognizable human defenders reviewing a paper checklist, a single blue drawn shield on the glass; no code, tactics or technical diagrams.",
+      "quote": "Not every breakthrough needs an open door.",
+      "slug": "project-glasswing",
+      "date": "2026-04-07",
+      "pub": "Anthropic",
+      "url": "https://www.anthropic.com/project/glasswing",
+      "section": "Cybersecurity and safety",
+      "n": 4,
+      "imageFile": "public/siema/top100/2026/04-project-glasswing.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",

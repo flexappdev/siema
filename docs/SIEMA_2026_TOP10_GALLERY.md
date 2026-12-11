@@ -20,6 +20,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-01-29 · Media and world models** · Google lets eligible users create and explore generated worlds. [Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/)
 
+## 04. SECURITY BEHIND GLASS
+
+![SECURITY BEHIND GLASS](../public/siema/top100/2026/04-project-glasswing.webp)
+
+**2026-04-07 · Cybersecurity and safety** · Project Glasswing gives vetted partners access for defensive security. [Anthropic](https://www.anthropic.com/project/glasswing)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)
