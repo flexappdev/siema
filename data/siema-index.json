@@ -51,9 +51,44 @@
       "firstSeenAt": "2026-12-11T09:16:42+00:00",
       "topicFingerprint": "2026-12-10-google-be-scam-ready-local-translations",
       "status": "published"
+    },
+    {
+      "title": "LOOK UP",
+      "topic": "Google announced that Gemini-powered eyewear from Gentle Monster and Warby Parker, built with Samsung, was available to buy on December 10.",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/",
+      "sourcePublisher": "Google",
+      "firstSeenAt": "2026-12-11T09:19:40+00:00",
+      "topicFingerprint": "2026-12-10-gemini-intelligent-eyewear-retail",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0919-look-up",
+      "slug": "look-up",
+      "title": "LOOK UP",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-19_look-up.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "Google announced that Gemini-powered eyewear from Gentle Monster and Warby Parker, built with Samsung, was available to buy on December 10.",
+      "tags": [
+        "AI",
+        "Google",
+        "Wearables"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:19:40+00:00",
+      "timezone": "Europe/London",
+      "topic": "Google announced that Gemini-powered eyewear from Gentle Monster and Warby Parker, built with Samsung, was available to buy on December 10.",
+      "quote": "The screen finally got out of the way.",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/",
+      "sourcePublisher": "Google",
+      "sourcePublishedAt": "2026-12-10",
+      "topicFingerprint": "2026-12-10-gemini-intelligent-eyewear-retail",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-19_look-up.webp",
+      "prompt": "One urban cyclist stopped safely at a curb, holding the bike and wearing understated ordinary-looking smart glasses; the street leads to a small cafe and a wayfinding arrow scratched lightly in blue ink as an editorial metaphor, not an actual visible display. This single subject illustrates the December 10 retail arrival of Google Gemini-powered glasses from Gentle Monster and Warby Parker, built with Samsung. No brand logos, no fake holographic UI."
+    },
     {
       "id": "2026-12-11-0916-practise-the-pause",
       "slug": "practise-the-pause",
