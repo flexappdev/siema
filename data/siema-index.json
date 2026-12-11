@@ -42,9 +42,45 @@
       "firstSeenAt": "2026-10-13T13:18:00+01:00",
       "topicFingerprint": "2026-10-13-anthropic-small-ai-models-iot-self-replication",
       "status": "published"
+    },
+    {
+      "title": "PRACTISE THE PAUSE",
+      "topic": "Google announced new local translations for its existing Be Scam Ready interactive training alongside its December 2026 advisory on AI-enabled scams.",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+      "sourcePublisher": "Google",
+      "firstSeenAt": "2026-12-11T09:16:42+00:00",
+      "topicFingerprint": "2026-12-10-google-be-scam-ready-local-translations",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0916-practise-the-pause",
+      "slug": "practise-the-pause",
+      "title": "PRACTISE THE PAUSE",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-16_practise-the-pause.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "A rainy café sketch about slowing down and independently verifying suspicious requests, inspired by Google’s expansion of Be Scam Ready to more local languages.",
+      "tags": [
+        "AI",
+        "Google",
+        "Digital literacy",
+        "Scam awareness"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:16:42+00:00",
+      "timezone": "Europe/London",
+      "topic": "Google announced new local translations for its existing Be Scam Ready interactive training alongside its December 2026 advisory on AI-enabled scams.",
+      "quote": "Urgency is not a credential.",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+      "sourcePublisher": "Google",
+      "sourcePublishedAt": "2026-12-10",
+      "topicFingerprint": "2026-12-10-google-be-scam-ready-local-translations",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-16_practise-the-pause.webp",
+      "prompt": "One standalone 16:9 SIEMA watercolor and black-ink editorial sketch on cream paper. In a rainy café, one person puts down a phone and checks a verification list. #006699 accent. Title: Practise the Pause. Quote: Urgency is not a credential. Siema signature."
+    },
     {
       "id": "2026-09-10-1056-nvidia-australia-ai-future",
       "slug": "nvidia-powers-australias-ai-future",
@@ -53,7 +89,13 @@
       "year": 2026,
       "medium": "Digital pen-and-ink + watercolor sketch",
       "description": "A Siema sketch of Australia's expanding AI data-centre buildout, with Sydney Harbour, cranes, compute infrastructure and the physical scale behind the AI boom.",
-      "tags": ["AI", "Nvidia", "Australia", "data-centres", "infrastructure"],
+      "tags": [
+        "AI",
+        "Nvidia",
+        "Australia",
+        "data-centres",
+        "infrastructure"
+      ],
       "width": 400,
       "height": 225,
       "generatedAt": "2026-09-10T10:56:00+01:00",
@@ -75,7 +117,13 @@
       "year": 2026,
       "medium": "Digital pen-and-ink + watercolor sketch",
       "description": "A Siema sketch of Dario Amodei's call for frontier AI labs to slow capability growth while safety, alignment and independent evaluation catch up.",
-      "tags": ["AI", "Anthropic", "Dario Amodei", "AI safety", "frontier models"],
+      "tags": [
+        "AI",
+        "Anthropic",
+        "Dario Amodei",
+        "AI safety",
+        "frontier models"
+      ],
       "width": 320,
       "height": 180,
       "generatedAt": "2026-09-14T11:17:00+01:00",
@@ -97,7 +145,14 @@
       "year": 2026,
       "medium": "Digital pen-and-ink + watercolor sketch",
       "description": "A Siema sketch explaining Anthropic's warning that increasingly capable small AI models may soon be able to copy themselves across ordinary internet-connected devices without a central data-centre host.",
-      "tags": ["AI", "Anthropic", "AI safety", "cybersecurity", "IoT", "agents"],
+      "tags": [
+        "AI",
+        "Anthropic",
+        "AI safety",
+        "cybersecurity",
+        "IoT",
+        "agents"
+      ],
       "width": 1672,
       "height": 941,
       "generatedAt": "2026-10-13T13:18:00+01:00",
