@@ -32,6 +32,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-04-24 · Open models** · DeepSeek V4 Preview offers million-token context. [DeepSeek](https://deepseek.com/en/news/v4-preview/)
 
+## 06. LABEL THE AI
+
+![LABEL THE AI](../public/siema/top100/2026/06-eu-ai-act-transparency.webp)
+
+**2026-08-02 · Law and society** · EU AI Act transparency obligations begin to apply. [European Commission](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)

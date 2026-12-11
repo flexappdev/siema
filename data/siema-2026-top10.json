@@ -74,6 +74,20 @@
       "reused": false
     },
     {
+      "title": "LABEL THE AI",
+      "deck": "EU AI Act transparency obligations begin to apply.",
+      "scene": "One European print workshop, a worker adding an unmistakable blue small tag with two letters AI to a picture at a drafting table. Less tech clutter and no claim all content must be labeled.",
+      "quote": "A label is small. Trust is not.",
+      "slug": "eu-ai-act-transparency",
+      "date": "2026-08-02",
+      "pub": "European Commission",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "section": "Law and society",
+      "n": 6,
+      "imageFile": "public/siema/top100/2026/06-eu-ai-act-transparency.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",
