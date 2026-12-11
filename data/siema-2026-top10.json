@@ -32,6 +32,20 @@
       "reused": false
     },
     {
+      "title": "PROJECT GENIE OPENS WORLDS",
+      "deck": "Google lets eligible users create and explore generated worlds.",
+      "scene": "One coherent storybook landscape viewed through a large studio window that visually flows directly from a painted sketch on an artist's desk: a stone bridge crosses a blue river into a small village. Not two panels or a duplicated world.",
+      "quote": "The blank page now has a front door.",
+      "slug": "project-genie",
+      "date": "2026-01-29",
+      "pub": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/",
+      "section": "Media and world models",
+      "n": 3,
+      "imageFile": "public/siema/top100/2026/03-project-genie.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",

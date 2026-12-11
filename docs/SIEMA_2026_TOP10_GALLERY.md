@@ -14,6 +14,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-01-12 · Agents at work** · Claude Cowork brings agent-style work to the desktop. [Anthropic](https://www.anthropic.com/news/introducing-anthropic-labs)
 
+## 03. PROJECT GENIE OPENS WORLDS
+
+![PROJECT GENIE OPENS WORLDS](../public/siema/top100/2026/03-project-genie.webp)
+
+**2026-01-29 · Media and world models** · Google lets eligible users create and explore generated worlds. [Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)
