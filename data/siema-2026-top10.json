@@ -88,6 +88,20 @@
       "reused": false
     },
     {
+      "title": "A ROAD TO AUTONOMY",
+      "deck": "Toyota and Waymo advance their self-driving collaboration.",
+      "scene": "One stationary prototype-style unbranded passenger car on a closed daytime Japanese proving ground, two engineers with clipboards, clean blue path on the test lane. No implications of consumer delivery and no technical details.",
+      "quote": "A partnership is not a driving licence.",
+      "slug": "toyota-waymo",
+      "date": "2026-10-30",
+      "pub": "Toyota",
+      "url": "https://global.toyota/en/newsroom/corporate/44960881.html",
+      "section": "Robotics and autonomy",
+      "n": 7,
+      "imageFile": "public/siema/top100/2026/07-toyota-waymo.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",

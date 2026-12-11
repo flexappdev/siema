@@ -38,6 +38,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-08-02 · Law and society** · EU AI Act transparency obligations begin to apply. [European Commission](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)
 
+## 07. A ROAD TO AUTONOMY
+
+![A ROAD TO AUTONOMY](../public/siema/top100/2026/07-toyota-waymo.webp)
+
+**2026-10-30 · Robotics and autonomy** · Toyota and Waymo advance their self-driving collaboration. [Toyota](https://global.toyota/en/newsroom/corporate/44960881.html)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)
