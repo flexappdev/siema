@@ -69,9 +69,44 @@
       "firstSeenAt": "2026-12-11T09:22:01+00:00",
       "topicFingerprint": "2026-12-08-claude-dwarf-planet-candidate",
       "status": "published"
+    },
+    {
+      "title": "FROM PIXELS TO PALLETS",
+      "topic": "Black Forest Labs announced that it had acquired Zurich-based robot-learning company mimic robotics.",
+      "sourceUrl": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "sourcePublisher": "Black Forest Labs",
+      "firstSeenAt": "2026-12-11T09:23:15+00:00",
+      "topicFingerprint": "2026-12-10-black-forest-labs-mimic-robotics",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0923-from-pixels-to-pallets",
+      "slug": "from-pixels-to-pallets",
+      "title": "FROM PIXELS TO PALLETS",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-23_from-pixels-to-pallets.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "Black Forest Labs announced that it had acquired Zurich-based robot-learning company mimic robotics.",
+      "tags": [
+        "AI",
+        "Robotics",
+        "Manufacturing"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:23:15+00:00",
+      "timezone": "Europe/London",
+      "topic": "Black Forest Labs announced that it had acquired Zurich-based robot-learning company mimic robotics.",
+      "quote": "The robot still has a shift.",
+      "sourceUrl": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "sourcePublisher": "Black Forest Labs",
+      "sourcePublishedAt": "2026-12-10",
+      "topicFingerprint": "2026-12-10-black-forest-labs-mimic-robotics",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-23_from-pixels-to-pallets.webp",
+      "prompt": "A Swiss workshop, one robot arm picking up a plain industrial component; its sketched motion path ties the whole scene together, with a workbench and a human observing. Civilian industrial robotics only. Under the main headline, include this exact short handwritten factual deck: 'Black Forest Labs acquires mimic robotics.'. Keep it visibly secondary to the headline, no other legible words beyond requested title, deck, quote and signature."
+    },
     {
       "id": "2026-12-11-0922-ai-finds-a-distant-dot",
       "slug": "ai-finds-a-distant-dot",

@@ -6,6 +6,7 @@ The machine-readable source of truth is `data/siema-index.json`.
 
 ## Generated paintings
 
+- **2026-12-11 09:23 GMT — FROM PIXELS TO PALLETS** — Black Forest Labs announced that it had acquired Zurich-based robot-learning company mimic robotics. Source: [Black Forest Labs](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics). Image: `public/siema/2026/12/11/2026-12-11_09-23_from-pixels-to-pallets.webp`.
 - **2026-12-11 09:22 GMT — AI FINDS A DISTANT DOT** — Astrophysicist Nolan Koblischke used Claude to search public telescope archives and identify a dwarf-planet candidate; an MIT team found it independently. Source: [Anthropic](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data). Image: `public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp`.
 - **2026-12-11 09:19 GMT — LOOK UP** — Google announced that Gemini-powered eyewear from Gentle Monster and Warby Parker, built with Samsung, was available to buy on December 10. Source: [Google](https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/). Image: `public/siema/2026/12/11/2026-12-11_09-19_look-up.webp`.
 - **2026-12-11 09:16 GMT — PRACTISE THE PAUSE** — Google announced new local translations for its existing Be Scam Ready interactive training alongside its December 2026 advisory on AI-enabled scams. Source: [Google](https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/). Image: `public/siema/2026/12/11/2026-12-11_09-16_practise-the-pause.webp`.
