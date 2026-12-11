@@ -102,6 +102,20 @@
       "reused": false
     },
     {
+      "title": "ASTRA AND SOL",
+      "deck": "OpenAI releases GPT-6.2 Astra and Sol.",
+      "scene": "A single research drafting workspace with paired desk lamps casting two blue tones over the same page, a casebook and a human scientist. Editorial metaphor for two variants, no invented capability charts.",
+      "quote": "Two models. Still one human deadline.",
+      "slug": "gpt-6-2-astra-sol",
+      "date": "2026-11-17",
+      "pub": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "section": "Frontier models",
+      "n": 8,
+      "imageFile": "public/siema/top100/2026/08-gpt-6-2-astra-sol.webp",
+      "reused": false
+    },
+    {
       "n": 10,
       "title": "AI FINDS A DISTANT DOT",
       "slug": "ai-finds-a-distant-dot",

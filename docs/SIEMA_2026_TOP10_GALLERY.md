@@ -44,6 +44,12 @@ A provisional year-end selection in chronological order. One story and one stand
 
 **2026-10-30 · Robotics and autonomy** · Toyota and Waymo advance their self-driving collaboration. [Toyota](https://global.toyota/en/newsroom/corporate/44960881.html)
 
+## 08. ASTRA AND SOL
+
+![ASTRA AND SOL](../public/siema/top100/2026/08-gpt-6-2-astra-sol.webp)
+
+**2026-11-17 · Frontier models** · OpenAI releases GPT-6.2 Astra and Sol. [OpenAI](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
 ## 10. AI FINDS A DISTANT DOT
 
 ![AI FINDS A DISTANT DOT](../public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp)
