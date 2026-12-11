@@ -114,9 +114,44 @@
       "firstSeenAt": "2026-12-11T09:27:16+00:00",
       "topicFingerprint": "2026-12-01-aws-trainium3sr-inference",
       "status": "published"
+    },
+    {
+      "title": "A NEW LOCK STANDARD",
+      "topic": "Anthropic and OpenAI issued a joint statement supporting a faster move to post-quantum standards; the companies said their findings did not affect those standards.",
+      "sourceUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "sourcePublisher": "Anthropic and OpenAI",
+      "firstSeenAt": "2026-12-11T09:28:14+00:00",
+      "topicFingerprint": "2026-12-05-anthropic-openai-cryptography-joint-statement",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0928-a-new-lock-standard",
+      "slug": "a-new-lock-standard",
+      "title": "A NEW LOCK STANDARD",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-28_a-new-lock-standard.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "Anthropic and OpenAI issued a joint statement supporting a faster move to post-quantum standards; the companies said their findings did not affect those standards.",
+      "tags": [
+        "AI",
+        "Security",
+        "Standards"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:28:14+00:00",
+      "timezone": "Europe/London",
+      "topic": "Anthropic and OpenAI issued a joint statement supporting a faster move to post-quantum standards; the companies said their findings did not affect those standards.",
+      "quote": "Change the lock before it sticks.",
+      "sourceUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "sourcePublisher": "Anthropic and OpenAI",
+      "sourcePublishedAt": "2026-12-05",
+      "topicFingerprint": "2026-12-05-anthropic-openai-cryptography-joint-statement",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-28_a-new-lock-standard.webp",
+      "prompt": "A public library archivist changing a brass lock on a vault door, with one small bunch of blue-tinted keys as the visual metaphor for post-quantum migration. No diagrams or depiction of cryptanalytic techniques. Under the main headline, include this exact short handwritten factual deck: 'AI labs back a faster move to post-quantum encryption.'. Keep it visibly secondary to the headline, no other legible words beyond requested title, deck, quote and signature."
+    },
     {
       "id": "2026-12-11-0927-memory-next-door",
       "slug": "memory-next-door",

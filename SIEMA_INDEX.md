@@ -6,6 +6,7 @@ The machine-readable source of truth is `data/siema-index.json`.
 
 ## Generated paintings
 
+- **2026-12-11 09:28 GMT — A NEW LOCK STANDARD** — Anthropic and OpenAI issued a joint statement supporting a faster move to post-quantum standards; the companies said their findings did not affect those standards. Source: [Anthropic and OpenAI](https://www.anthropic.com/news/joint-statement-cryptography). Image: `public/siema/2026/12/11/2026-12-11_09-28_a-new-lock-standard.webp`.
 - **2026-12-11 09:27 GMT — MEMORY NEXT DOOR** — Amazon announced Trainium3SR, which pairs Trainium3 with a specialized SRAM-based chip to accelerate part of AI inference. Source: [Amazon](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip). Image: `public/siema/2026/12/11/2026-12-11_09-27_memory-next-door.webp`.
 - **2026-12-11 09:26 GMT — CRASH BEFORE YOU BUILD** — Mistral introduced Crash Dynamics, a physics model that predicts how vehicle designs behave in simulated frontal crashes. Source: [Mistral AI](https://mistral.ai/news/mistral-crash-dynamics/). Image: `public/siema/2026/12/11/2026-12-11_09-26_crash-before-you-build.webp`.
 - **2026-12-11 09:25 GMT — BANKS SET GUARDRAILS** — The Reserve Bank of India published principles-based guidance on responsible AI adoption in the financial sector. Source: [Reserve Bank of India](https://www.rbi.org.in/scripts/bs_circularindexdisplay.aspx/Scripts/BS_CircularIndexDisplay.aspx?Id=13782). Image: `public/siema/2026/12/11/2026-12-11_09-25_banks-set-guardrails.webp`.
