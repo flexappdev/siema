@@ -123,9 +123,44 @@
       "firstSeenAt": "2026-12-11T09:28:14+00:00",
       "topicFingerprint": "2026-12-05-anthropic-openai-cryptography-joint-statement",
       "status": "published"
+    },
+    {
+      "title": "MAPS YOU CAN TRACE",
+      "topic": "The Overture Maps Foundation announced it would make its traceable geospatial data available to NVIDIA’s GeoNeMo toolkit.",
+      "sourceUrl": "https://www.linuxfoundation.org/press/overture-maps-foundation-brings-planetary-scale-trusted-geospatial-data-to-new-nvidia-geonemo-agentic-ai-toolkit",
+      "sourcePublisher": "Linux Foundation",
+      "firstSeenAt": "2026-12-11T09:29:11+00:00",
+      "topicFingerprint": "2026-12-01-overture-maps-nvidia-geonemo",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0929-maps-you-can-trace",
+      "slug": "maps-you-can-trace",
+      "title": "MAPS YOU CAN TRACE",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-29_maps-you-can-trace.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "The Overture Maps Foundation announced it would make its traceable geospatial data available to NVIDIA’s GeoNeMo toolkit.",
+      "tags": [
+        "AI",
+        "Maps",
+        "Open data"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:29:11+00:00",
+      "timezone": "Europe/London",
+      "topic": "The Overture Maps Foundation announced it would make its traceable geospatial data available to NVIDIA’s GeoNeMo toolkit.",
+      "quote": "A pin is not proof.",
+      "sourceUrl": "https://www.linuxfoundation.org/press/overture-maps-foundation-brings-planetary-scale-trusted-geospatial-data-to-new-nvidia-geonemo-agentic-ai-toolkit",
+      "sourcePublisher": "Linux Foundation",
+      "sourcePublishedAt": "2026-12-01",
+      "topicFingerprint": "2026-12-01-overture-maps-nvidia-geonemo",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-29_maps-you-can-trace.webp",
+      "prompt": "A single town map unfurling across a surveyor’s desk into a hand-drawn streetscape; blue data trails visibly connect existing roads and buildings to a map layer, a calm editorial metaphor without an emergency. Under the main headline, include this exact short handwritten factual deck: 'Overture brings traceable map data to NVIDIA GeoNeMo.'. Keep it visibly secondary to the headline, no other legible words beyond requested title, deck, quote and signature."
+    },
     {
       "id": "2026-12-11-0928-a-new-lock-standard",
       "slug": "a-new-lock-standard",
