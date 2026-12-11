@@ -60,9 +60,44 @@
       "firstSeenAt": "2026-12-11T09:19:40+00:00",
       "topicFingerprint": "2026-12-10-gemini-intelligent-eyewear-retail",
       "status": "published"
+    },
+    {
+      "title": "AI FINDS A DISTANT DOT",
+      "topic": "Astrophysicist Nolan Koblischke used Claude to search public telescope archives and identify a dwarf-planet candidate; an MIT team found it independently.",
+      "sourceUrl": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "sourcePublisher": "Anthropic",
+      "firstSeenAt": "2026-12-11T09:22:01+00:00",
+      "topicFingerprint": "2026-12-08-claude-dwarf-planet-candidate",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-11-0922-ai-finds-a-distant-dot",
+      "slug": "ai-finds-a-distant-dot",
+      "title": "AI FINDS A DISTANT DOT",
+      "s3Key": "/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "Astrophysicist Nolan Koblischke used Claude to search public telescope archives and identify a dwarf-planet candidate; an MIT team found it independently.",
+      "tags": [
+        "AI",
+        "Astronomy",
+        "Research"
+      ],
+      "width": 1664,
+      "height": 936,
+      "generatedAt": "2026-12-11T09:22:01+00:00",
+      "timezone": "Europe/London",
+      "topic": "Astrophysicist Nolan Koblischke used Claude to search public telescope archives and identify a dwarf-planet candidate; an MIT team found it independently.",
+      "quote": "The sky keeps its receipts.",
+      "sourceUrl": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "sourcePublisher": "Anthropic",
+      "sourcePublishedAt": "2026-12-08",
+      "topicFingerprint": "2026-12-08-claude-dwarf-planet-candidate",
+      "imageFile": "public/siema/2026/12/11/2026-12-11_09-22_ai-finds-a-distant-dot.webp",
+      "prompt": "An observatory desk under an open dome, one small dot circled on a printed telescope exposure, with sky and distant stars continuing naturally beyond the dome. No other titles. The dot is a candidate, not a confirmed planet. Under the headline add exactly this short handwritten factual deck: 'A dwarf-planet candidate in public telescope data.' Use confident perspective, dense architectural detail on the right, bold large blue and black brush lettering on the left, and clear cream margin. Do not include large planets or rings."
+    },
     {
       "id": "2026-12-11-0919-look-up",
       "slug": "look-up",
