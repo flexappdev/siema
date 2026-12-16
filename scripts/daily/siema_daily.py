@@ -10,6 +10,9 @@ Steps 1-4 of the daily pipeline (no Claude, no paid APIs):
 
 Sources are opened read-only and never modified. Nothing is published here.
 
+Env: SIEMA_OUT, SIEMA_INDEX_DB, SIEMA_INBOX, SIEMA_FONTS, SIEMA_IMAGAI, SIEMA_COMFY_URL, SIEMA_COUNT,
+     IMAGAI_CONFIG (base config when SIEMA_COMFY_URL is set).
+
 Usage: siema_daily.py [--date YYYY-MM-DD] [--count 5] [--force] [--feed-only]
 """
 from __future__ import annotations
@@ -35,10 +38,28 @@ TOP100 = HERE / "top100.json"
 OUT_ROOT = Path(os.environ.get("SIEMA_OUT", "/mnt/d/MS26/IMAGES/siema"))
 STATE = OUT_ROOT / "_state"
 WORK = OUT_ROOT / "_work"
-INDEX_DB = "/mnt/c/MS26/IMAGES/chatgpt/index/imagai.sqlite"
-INBOX = Path("/mnt/c/MS26/IMAGES/chatgpt-inbox")
-FONTS = Path("/mnt/c/Windows/Fonts")
-IMAGAI = shutil.which("imagai-gen") or str(Path.home() / ".local/bin/imagai-gen")
+# Every host-specific path is env-overridable (xps defaults shown) so the job can run on mm4.
+INDEX_DB = os.environ.get("SIEMA_INDEX_DB", "/mnt/c/MS26/IMAGES/chatgpt/index/imagai.sqlite")
+INBOX = Path(os.environ.get("SIEMA_INBOX", "/mnt/c/MS26/IMAGES/chatgpt-inbox"))
+FONTS = Path(os.environ.get("SIEMA_FONTS", "/mnt/c/Windows/Fonts"))  # needs Inkfree.ttf + segoesc.ttf
+IMAGAI = os.environ.get("SIEMA_IMAGAI") or shutil.which("imagai-gen") or str(Path.home() / ".local/bin/imagai-gen")
+# ComfyUI base URL. When set, imagai-gen is pointed at it through a temp copy of its config
+# (IMAGAI_CONFIG, default ~/AI/config/imagai-gen.json) with base_url replaced.
+COMFY_URL = os.environ.get("SIEMA_COMFY_URL", "").rstrip("/")
+
+
+def imagai_env() -> dict:
+    env = dict(os.environ)
+    if not COMFY_URL:
+        return env
+    src = Path(os.environ.get("IMAGAI_CONFIG", str(Path.home() / "AI/config/imagai-gen.json")))
+    cfg = json.loads(src.read_text())
+    cfg["base_url"] = COMFY_URL
+    tmp = WORK / "imagai-gen.config.json"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp.write_text(json.dumps(cfg, indent=2))
+    env["IMAGAI_CONFIG"] = str(tmp)
+    return env
 
 CANVAS = (1672, 941)
 PAPER = (247, 242, 231)
@@ -107,7 +128,7 @@ def comfy_free() -> None:
     'VRAM Allocation failed' unless memory is released between prompts."""
     import urllib.request
     try:
-        req = urllib.request.Request("http://127.0.0.1:8188/free", method="POST",
+        req = urllib.request.Request(f"{COMFY_URL or 'http://127.0.0.1:8188'}/free", method="POST",
                                      data=b'{"unload_models": true, "free_memory": true}',
                                      headers={"Content-Type": "application/json"})
         urllib.request.urlopen(req, timeout=30).read()
@@ -124,7 +145,7 @@ def generate(entry: dict, workdir: Path, seed: int, attempts: int = 3) -> tuple[
     err = ""
     for n in range(1, attempts + 1):
         comfy_free()
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env=imagai_env())
         if res.returncode == 0:
             meta = json.loads(res.stdout[res.stdout.index("{"):])
             return Path(meta["image"]), prompt, meta
