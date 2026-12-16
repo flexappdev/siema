@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Siema Swipe</title>
+<style>
+  :root { --bg:#0b0b0c; --fg:#f4f2ee; --muted:#a19d95; --ok:#3fb36b; --no:#e0533d; --chip:rgba(0,0,0,.55); }
+  * { box-sizing:border-box; margin:0; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+              overflow:hidden; overscroll-behavior:none; -webkit-user-select:none; user-select:none; }
+  header { position:fixed; inset:0 0 auto 0; z-index:5; display:flex; gap:6px; align-items:center; padding:10px 16px;
+           padding-top:max(10px, env(safe-area-inset-top)); background:linear-gradient(#000d,#0000); }
+  .tabs { display:flex; gap:4px; flex:1; min-width:0; overflow-x:auto; }
+  .tabs button { font:inherit; font-size:13px; padding:5px 10px; border-radius:99px; border:1px solid #fff3; background:var(--chip); color:var(--fg); white-space:nowrap; cursor:pointer; }
+  .tabs button[aria-pressed=true] { background:var(--fg); color:var(--bg); }
+  .tally { font-size:12px; color:var(--muted); white-space:nowrap; }
+  #deck { position:absolute; inset:0; }
+  .card { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; touch-action:none; will-change:transform; }
+  .card.anim { transition:transform .28s ease-out, opacity .28s ease-out; }
+  .card .bgblur { position:absolute; inset:0; background-size:cover; background-position:center; filter:blur(30px) brightness(.35); transform:scale(1.2); }
+  .card img { position:relative; max-width:100%; max-height:78%; object-fit:contain; border-radius:6px; box-shadow:0 10px 40px #000a; pointer-events:none; }
+  .stamp { position:absolute; top:22%; font-size:46px; font-weight:900; letter-spacing:2px; padding:4px 18px; border:5px solid; border-radius:12px; opacity:0; transform:rotate(-14deg); }
+  .stamp.yes { left:8%; color:var(--ok); border-color:var(--ok); }
+  .stamp.no  { right:8%; color:var(--no); border-color:var(--no); transform:rotate(14deg); }
+  .meta { position:absolute; left:16px; right:16px; bottom:calc(110px + env(safe-area-inset-bottom)); text-shadow:0 1px 6px #000; }
+  .rank { font-size:40px; font-weight:800; line-height:1; }
+  .title { font-size:22px; font-weight:700; margin-top:4px; }
+  .sub { font-size:14px; color:var(--muted); margin-top:2px; }
+  .chips { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:99px; background:var(--chip); color:var(--muted); }
+  .chip.approved { background:var(--ok); color:#fff; } .chip.rejected { background:var(--no); color:#fff; }
+  .acts { position:fixed; left:0; right:0; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:5; display:flex; justify-content:center; gap:22px; align-items:center; }
+  .acts button { width:66px; height:66px; border-radius:50%; border:2px solid #fff6; background:var(--chip); color:var(--fg); font-size:28px; cursor:pointer; }
+  .acts .no:active, .acts .no:hover { background:var(--no); border-color:var(--no); }
+  .acts .ok:active, .acts .ok:hover { background:var(--ok); border-color:var(--ok); }
+  .acts .undo { width:48px; height:48px; font-size:20px; }
+  .empty { position:absolute; inset:0; display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; text-align:center; color:var(--muted); padding:24px; }
+  .empty b { color:var(--fg); font-size:20px; }
+  /* ---- Show mode: full-screen scroller, one subtle motion per piece ---- */
+  #show { position:fixed; inset:0; z-index:3; overflow-y:scroll; scroll-snap-type:y mandatory; background:#000; display:none; scrollbar-width:none; }
+  #show::-webkit-scrollbar { display:none; }
+  body.show #show { display:block; } body.show #deck, body.show .acts { display:none; }
+  body.show header { transition:opacity .5s; } body.show.calm header { opacity:0; pointer-events:none; }
+  .slide { position:relative; height:100vh; height:100dvh; scroll-snap-align:start; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .slide .bgblur { position:absolute; inset:-5%; background-size:cover; background-position:center; filter:blur(40px) brightness(.3) saturate(1.1); }
+  .slide .frame { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+  .slide img { width:100%; height:100%; object-fit:contain; transform-origin:50% 50%; opacity:0; transition:opacity 1.2s ease; }
+  .slide.on img { opacity:1; animation:var(--m) 16s ease-in-out infinite alternate; }
+  .slide .cap { position:absolute; left:20px; right:20px; bottom:calc(26px + env(safe-area-inset-bottom)); text-shadow:0 1px 8px #000;
+                opacity:0; transform:translateY(8px); transition:opacity 1s ease .8s, transform 1s ease .8s; }
+  .slide.on .cap { opacity:.92; transform:none; }
+  body.calm .slide .cap { opacity:0; }
+  .cap .rank { font-size:28px; } .cap .title { font-size:20px; }
+  @keyframes kbIn    { from { transform:scale(1)    } to { transform:scale(1.06) } }
+  @keyframes kbOut   { from { transform:scale(1.06) } to { transform:scale(1) } }
+  @keyframes kbLeft  { from { transform:scale(1.05) translateX(1.2%)  } to { transform:scale(1.05) translateX(-1.2%) } }
+  @keyframes kbRight { from { transform:scale(1.05) translateX(-1.2%) } to { transform:scale(1.05) translateX(1.2%) } }
+  @keyframes kbRise  { from { transform:scale(1.04) translateY(1%)    } to { transform:scale(1.04) translateY(-1%) } }
+  @keyframes kbSway  { from { transform:scale(1.03) rotate(-.4deg)    } to { transform:scale(1.05) rotate(.4deg) } }
+  @media (prefers-reduced-motion: reduce) { .slide.on img { animation:none; } }
+  .fs { font:inherit; font-size:13px; padding:5px 10px; border-radius:99px; border:1px solid #fff3; background:var(--chip); color:var(--fg); cursor:pointer; display:none; }
+  body.show .fs { display:inline-block; }
+  .toast { position:fixed; left:50%; top:64px; transform:translateX(-50%); background:var(--no); color:#fff; padding:8px 14px; border-radius:8px; z-index:9; display:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tabs" id="tabs">
+    <button data-f="pending" aria-pressed="true">To review</button>
+    <button data-f="all">All</button>
+    <button data-f="approved">Yes</button>
+    <button data-f="rejected">No</button>
+    <button data-f="show">▶ Show</button>
+  </div>
+  <button class="fs" id="fs" title="Full screen (F)">⛶</button>
+  <span class="tally" id="tally"></span>
+</header>
+<div id="deck"><div class="empty">Loading…</div></div>
+<div id="show"></div>
+<div class="acts">
+  <button class="no" title="No (←)" onclick="swipe(-1)">✕</button>
+  <button class="undo" title="Undo (Z)" onclick="undo()">↶</button>
+  <button class="ok" title="Yes (→)" onclick="swipe(1)">✓</button>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// Works served from the xps-siema feed (/siema/) or through a proxy: set ?base=… to override.
+const base = new URLSearchParams(location.search).get('base') || location.pathname.replace(/\/?$/, '/');
+const $ = s => document.querySelector(s);
+let all = [], queue = [], filter = 'pending', history = [];
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const abs = u => u && !/^https?:/.test(u) ? new URL(u.replace(/^\/siema\//, base), location.href).href : u;
+
+async function load() {
+  const idx = await (await fetch(base + 'feed.json')).json();
+  const mans = await Promise.all(idx.sets.map(s => fetch(`${base}sets/${s.id}/manifest.json`).then(r => r.json())));
+  all = mans.flatMap(m => m.items.map(it => ({ ...it, set: m.id, img: abs(it.image_url) })))
+            .sort((a, b) => a.rank - b.rank);
+  build();
+}
+
+function build() {
+  document.body.classList.toggle('show', filter === 'show');
+  if (filter === 'show') return renderShow();
+  queue = all.filter(it => filter === 'all' || it.decision === filter);
+  render();
+}
+
+// Full-screen scroller: every Siema not rejected, newest set first; one gentle motion each.
+const MOTIONS = ['kbIn', 'kbLeft', 'kbOut', 'kbRise', 'kbRight', 'kbSway'];
+let io = null, calmTimer = null;
+function renderShow() {
+  tally();
+  const items = all.filter(it => it.decision !== 'rejected')
+                   .sort((a, b) => b.set.localeCompare(a.set) || a.rank - b.rank);
+  const el = $('#show');
+  el.innerHTML = items.map((it, i) => `<section class="slide" style="--m:${MOTIONS[(it.rank * 7 + i) % MOTIONS.length]}">
+      <div class="bgblur" style="background-image:url('${it.img}')"></div>
+      <div class="frame"><img loading="${i < 2 ? 'eager' : 'lazy'}" src="${it.img}" alt="${esc(it.title)}"></div>
+      <div class="cap"><div class="rank">#${it.rank}</div><div class="title">${esc(it.title)}</div>
+        <div class="sub">${esc([it.subtitle, it.series].filter(Boolean).join(' · '))}</div></div>
+    </section>`).join('') || '<div class="empty"><b>Nothing to show yet</b></div>';
+  io?.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting && e.intersectionRatio > .55)),
+                                { root: el, threshold: [0, .55, 1] });
+  el.querySelectorAll('.slide').forEach(s => io.observe(s));
+  el.scrollTop = 0;
+  wake();
+}
+// chrome fades away after 3 s of stillness; any touch/scroll/move brings it back
+function wake() {
+  document.body.classList.remove('calm'); clearTimeout(calmTimer);
+  if (filter === 'show') calmTimer = setTimeout(() => document.body.classList.add('calm'), 3000);
+}
+['pointerdown', 'pointermove', 'keydown'].forEach(t => addEventListener(t, wake, { passive: true }));
+$('#show').addEventListener('scroll', wake, { passive: true });
+function toggleFs() {
+  const d = document, r = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  else (r.requestFullscreen || r.webkitRequestFullscreen)?.call(r);
+}
+$('#fs').onclick = toggleFs;
+
+function tally() {
+  const n = d => all.filter(i => i.decision === d).length;
+  $('#tally').textContent = `✓${n('approved')} ✕${n('rejected')} · ${n('pending')} left · ${all.length}`;
+}
+
+function render() {
+  tally();
+  const deck = $('#deck');
+  if (!queue.length) {
+    deck.innerHTML = `<div class="empty"><b>${filter === 'pending' ? 'All reviewed 🎉' : 'Nothing here'}</b>
+      <span>${all.length} Siemas in total. New sets arrive daily at 05:30.</span></div>`;
+    return;
+  }
+  // render top two cards (next one underneath for a smooth reveal); preload the third
+  deck.innerHTML = queue.slice(0, 2).reverse().map(cardHtml).join('');
+  if (queue[2]) new Image().src = queue[2].img;
+  attach(deck.lastElementChild);
+}
+
+function cardHtml(it) {
+  return `<div class="card" data-rank="${it.rank}">
+    <div class="bgblur" style="background-image:url('${it.img}')"></div>
+    <img src="${it.img}" alt="${esc(it.title)}">
+    <div class="stamp yes">YES</div><div class="stamp no">NO</div>
+    <div class="meta"><div class="rank">#${it.rank}</div><div class="title">${esc(it.title)}</div>
+      <div class="sub">${esc([it.subtitle, it.series].filter(Boolean).join(' · '))}</div>
+      <div class="chips"><span class="chip">${esc(it.set)}</span>
+        <span class="chip">${it.source === 'chatgpt' ? 'ChatGPT library' : 'Generated locally'}</span>
+        ${it.decision !== 'pending' ? `<span class="chip ${it.decision}">${it.decision === 'approved' ? 'Yes' : 'No'}</span>` : ''}</div>
+    </div></div>`;
+}
+
+function attach(card) {
+  let x0 = null, dx = 0, dy = 0, y0 = 0;
+  const yes = card.querySelector('.stamp.yes'), no = card.querySelector('.stamp.no');
+  card.onpointerdown = e => { x0 = e.clientX; y0 = e.clientY; dx = 0; card.classList.remove('anim'); card.setPointerCapture(e.pointerId); };
+  card.onpointermove = e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    card.style.transform = `translate(${dx}px, ${dy * .2}px) rotate(${dx / 18}deg)`;
+    yes.style.opacity = Math.max(0, Math.min(1, dx / 120));
+    no.style.opacity = Math.max(0, Math.min(1, -dx / 120));
+  };
+  const end = () => {
+    if (x0 === null) return; x0 = null;
+    if (Math.abs(dx) > Math.min(120, innerWidth * .25)) return swipe(Math.sign(dx));
+    card.classList.add('anim'); card.style.transform = ''; yes.style.opacity = no.style.opacity = 0;
+  };
+  card.onpointerup = end; card.onpointercancel = end;
+}
+
+async function post(it, decision) {
+  const r = await fetch(`${base}sets/${it.set}/review`, { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ rank: it.rank, decision }) }).catch(() => null);
+  if (!r || !r.ok) { const t = $('#toast'); t.textContent = 'Save failed — check Tailscale'; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); }
+  return r && r.ok;
+}
+
+async function swipe(dir) {
+  const it = queue[0]; if (!it) return;
+  const card = $('#deck').lastElementChild;
+  if (card && card.classList.contains('card')) {
+    card.classList.add('anim');
+    card.querySelector(dir > 0 ? '.stamp.yes' : '.stamp.no').style.opacity = 1;
+    card.style.transform = `translate(${dir * innerWidth * 1.3}px, 40px) rotate(${dir * 30}deg)`;
+  }
+  const decision = dir > 0 ? 'approved' : 'rejected';
+  history.push({ it, prev: it.decision });
+  it.decision = decision;
+  setTimeout(() => { queue.shift(); if (filter === 'all' || filter === decision) queue.push(it); render(); }, 230);
+  if (!(await post(it, decision))) { it.decision = history.pop().prev; build(); }
+}
+
+async function undo() {
+  const h = history.pop(); if (!h) return;
+  if (await post(h.it, h.prev)) { h.it.decision = h.prev; build(); queue = [h.it, ...queue.filter(i => i !== h.it)]; render(); }
+}
+
+$('#tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  build();
+};
+addEventListener('keydown', e => {
+  if (filter === 'show') {
+    const sh = $('#show');
+    if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); sh.scrollBy({ top: innerHeight, behavior: 'smooth' }); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sh.scrollBy({ top: -innerHeight, behavior: 'smooth' }); }
+    else if (e.key.toLowerCase() === 'f') toggleFs();
+    return;
+  }
+  if (e.key === 'ArrowRight') swipe(1);
+  else if (e.key === 'ArrowLeft') swipe(-1);
+  else if (e.key.toLowerCase() === 'z') undo();
+});
+if (new URLSearchParams(location.search).get('mode') === 'show') {
+  filter = 'show';
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === 'show'));
+}
+load().catch(e => $('#deck').innerHTML = `<div class="empty"><b>Feed unreachable</b><span>${esc(e.message)}</span></div>`);
+</script>
+</body>
+</html>
