@@ -1,0 +1,180 @@
+<title>Siema Collections</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Karla:wght@400;600&display=swap">
+<style>
+/* Layout: one dark room. Pick a collection, then swipe a deck, browse the wall, or play full screen. */
+:root { color-scheme:dark; --room:#15171a; --panel:#23262b; --line:#3b4047; --paper:#f3efe6; --soft:#a9adb3; --red:#d1493d; --yes:#4aa873;
+  --hand:"Caveat Brush","Segoe Print",cursive; --text:Karla,"Segoe UI",sans-serif; }
+* { box-sizing:border-box; }
+html,body { height:100%; }
+body { margin:0; background:var(--room); color:var(--paper); font:16px/1.45 var(--text); }
+button { font:600 15px var(--text); color:var(--paper); background:var(--panel); border:1px solid var(--line); border-radius:6px; min-height:42px; padding:0 14px; cursor:pointer; }
+button[aria-pressed=true] { background:var(--paper); color:var(--room); border-color:var(--paper); }
+:focus-visible { outline:3px solid var(--paper); outline-offset:2px; }
+.app { height:100%; display:flex; flex-direction:column; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+header { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding-block:12px; }
+h1 { font:400 34px/1 var(--hand); margin:0; border-bottom:3px solid var(--red); }
+.modes { display:flex; gap:6px; margin-left:auto; }
+.filters { display:flex; gap:10px; width:100%; align-items:center; flex-wrap:wrap; }
+select { font:600 15px var(--text); min-height:42px; max-width:100%; min-width:0; color:var(--paper); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:0 10px; }
+#tally { color:var(--soft); font-variant-numeric:tabular-nums; }
+main { flex:1; min-height:0; position:relative; }
+/* deck */
+#deck { height:100%; display:flex; flex-direction:column; gap:12px; padding-bottom:14px; }
+.stack { flex:1; min-height:0; position:relative; overflow:hidden; }
+.card { position:absolute; inset:0; margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+.card img { max-width:100%; min-height:0; flex:0 1 auto; object-fit:contain; border-radius:3px; pointer-events:none; }
+.card.back { opacity:0; }
+.card.go { transition:transform .25s ease-out,opacity .25s; }
+figcaption { text-align:center; max-width:60ch; flex:none; }
+.t { font:400 26px/1.1 var(--hand); text-wrap:balance; }
+.s { color:var(--soft); font-size:15px; margin-top:4px; }
+.stamp { position:absolute; top:14%; font:400 54px/1 var(--hand); padding:6px 18px; border:4px solid; border-radius:6px; opacity:0; background:var(--room); }
+.stamp.y { left:6%; color:var(--yes); transform:rotate(-10deg); } .stamp.n { right:6%; color:var(--red); transform:rotate(10deg); }
+.acts { display:flex; gap:12px; justify-content:center; }
+.acts button { min-width:104px; min-height:52px; font-size:17px; }
+.acts .yes { background:#2f7a52; border-color:#2f7a52; color:#fff; } .acts .no { background:#a8352b; border-color:#a8352b; color:#fff; }
+.acts #undo { min-width:0; }
+.empty { height:100%; display:grid; place-content:center; justify-items:center; gap:12px; text-align:center; color:var(--soft); }
+/* wall */
+#wall { height:100%; overflow-y:auto; padding-bottom:24px; }
+#wall h2 { font:400 26px/1.1 var(--hand); margin:18px 0 10px; } #wall h2 small { font:400 15px var(--text); color:var(--soft); margin-left:8px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:16px; }
+.tile { all:unset; cursor:pointer; min-width:0; } .tile:focus-visible { outline:3px solid var(--paper); outline-offset:3px; }
+.tile img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; border-radius:3px; background:var(--panel); }
+.tile span { display:flex; gap:8px; justify-content:space-between; margin-top:6px; font-size:15px; }
+.tile em { font-style:normal; flex:none; color:var(--soft); } .tile em.approved { color:var(--yes); } .tile em.rejected { color:#ec7a6f; }
+/* show */
+#show { position:fixed; inset:0; z-index:20; background:#0c0d0f; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; }
+.slide { height:100%; scroll-snap-align:start; position:relative; overflow:hidden; }
+.slide img { width:100%; height:100%; object-fit:contain; display:block; }
+.slide.on img { animation:var(--m) 16s ease-in-out infinite alternate; }
+.slide > div { position:absolute; left:0; right:0; bottom:0; padding:40px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px)); background:linear-gradient(#0c0d0f00,#0c0d0fd9); transition:opacity .6s; }
+#bar { position:fixed; z-index:21; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); display:flex; gap:8px; transition:opacity .6s; }
+.calm #bar:not(:focus-within),.calm .slide > div { opacity:0; }
+@keyframes in { from{transform:scale(1)} to{transform:scale(1.05)} }
+@keyframes out { from{transform:scale(1.05)} to{transform:scale(1)} }
+@keyframes left { from{transform:scale(1.04) translateX(1%)} to{transform:scale(1.04) translateX(-1%)} }
+@keyframes right { from{transform:scale(1.04) translateX(-1%)} to{transform:scale(1.04) translateX(1%)} }
+@keyframes rise { from{transform:scale(1.04) translateY(1%)} to{transform:scale(1.04) translateY(-1%)} }
+@keyframes sway { from{transform:scale(1.02) rotate(-.3deg)} to{transform:scale(1.04) rotate(.3deg)} }
+#note { min-height:1.4em; margin:0; color:var(--soft); font-size:14px; text-align:center; padding-bottom:8px; }
+@media (max-width:520px) { h1{font-size:28px} .modes button{padding:0 11px} .t{font-size:23px} .filters select{flex:1 1 40%} #tally{width:100%} }
+@media (prefers-reduced-motion:reduce) { .slide.on img{animation:none} .card.go{transition:none} }
+</style>
+<div class="app">
+  <header>
+    <h1>Siema</h1>
+    <div class="modes" id="modes"><button data-m="deck" aria-pressed="true">Swipe</button><button data-m="wall" aria-pressed="false">Browse</button><button data-m="show" aria-pressed="false">Full screen</button></div>
+    <div class="filters">
+      <select id="coll" aria-label="Collection"></select>
+      <select id="pick" aria-label="Which pictures"><option value="pending">Not decided</option><option value="all">All</option><option value="approved">Yes</option><option value="rejected">No</option></select>
+      <span id="tally"></span>
+    </div>
+  </header>
+  <main>
+    <div id="deck"><div class="stack" id="stack"></div><div class="acts" id="acts"><button class="no" id="no">No</button><button id="undo">Undo</button><button class="yes" id="yes">Yes</button></div></div>
+    <div id="wall" hidden></div>
+  </main>
+  <p id="note" role="status"></p>
+</div>
+<div id="show" tabindex="-1" hidden></div>
+<div id="bar" hidden><button id="full">Fill the screen</button><button id="close">Close</button></div>
+<script type="application/json" id="works">__WORKS__</script>
+<script>
+const $ = (id) => document.getElementById(id), works = JSON.parse($("works").textContent);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const colls = [...new Set(works.map((w) => w.collection))];
+let mode = "deck", votes = {}, db = null, canSave = false, past = [], busy = false;
+const vote = (w) => votes[w.id] ?? "pending";
+const say = (t) => { $("note").textContent = t; };
+const inColl = () => works.filter((w) => $("coll").value === "all" || w.collection === $("coll").value);
+const list = () => inColl().filter((w) => $("pick").value === "all" || vote(w) === $("pick").value);
+const sub = (w) => [w.n ? `No. ${w.n}` : "", w.sub].filter(Boolean).join(" · ");
+
+$("coll").innerHTML = `<option value="all">All collections (${works.length})</option>` + colls.map((c) => `<option value="${esc(c)}">${esc(c)} (${works.filter((w) => w.collection === c).length})</option>`).join("");
+
+const card = (w, cls) => `<figure class="card ${cls}"><img src="${w.img}" width="${w.w}" height="${w.h}" style="height:auto" alt="${esc(w.title)}" draggable="false"><figcaption><div class="t">${esc(w.title)}</div><div class="s">${esc(sub(w))}</div><div class="s">${esc(w.collection)}</div></figcaption><b class="stamp y">Yes</b><b class="stamp n">No</b></figure>`;
+let order = []; // what the deck is showing, front first
+function drawDeck() {
+  $("acts").hidden = !order.length && !past.length;
+  $("yes").disabled = $("no").disabled = !order.length; $("undo").disabled = !past.length;
+  if (!order.length) { $("stack").innerHTML = `<div class="empty"><div class="t">${$("pick").value === "pending" ? "Every picture here is decided" : "No pictures here yet"}</div><button id="seeall">Show all pictures</button></div>`; $("seeall").onclick = () => { $("coll").value = "all"; $("pick").value = "all"; draw(); }; return; }
+  $("stack").innerHTML = (order[1] ? card(order[1], "back") : "") + card(order[0], "front");
+  drag($("stack").lastElementChild);
+}
+function drag(el) {
+  let x0 = null, dx = 0; const y = el.querySelector(".y"), n = el.querySelector(".n");
+  el.onpointerdown = (e) => { if (busy) return; x0 = e.clientX; dx = 0; el.classList.remove("go"); el.setPointerCapture(e.pointerId); };
+  el.onpointermove = (e) => { if (x0 === null) return; dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`; y.style.opacity = Math.min(1, Math.max(0, dx / 110)); n.style.opacity = Math.min(1, Math.max(0, -dx / 110)); };
+  el.onpointerup = () => { if (x0 === null) return; x0 = null; if (Math.abs(dx) > Math.min(110, innerWidth * .22)) decide(dx > 0 ? "approved" : "rejected"); else back(); };
+  const back = () => { x0 = null; el.classList.add("go"); el.style.transform = ""; y.style.opacity = n.style.opacity = 0; };
+  el.onpointercancel = back;
+}
+async function save(id, d) {
+  if (db) {
+    try { d === "pending" ? await db.doc("votes/" + id).delete() : await db.doc("votes/" + id).set({ decision: d, at: new Date().toISOString() }); return true; }
+    catch (e) { say("That choice wasn't saved. Try again in a moment."); return false; }
+  }
+  d === "pending" ? delete votes[id] : votes[id] = d;
+  try { localStorage.setItem("siema-votes", JSON.stringify(votes)); } catch {}
+  return true;
+}
+async function decide(d) {
+  const w = order[0]; if (!w || busy || !canSave) return; busy = true;
+  const before = vote(w), el = $("stack").lastElementChild;
+  el.classList.add("go"); el.querySelector(d === "approved" ? ".y" : ".n").style.opacity = 1;
+  el.style.transform = `translateX(${d === "approved" ? 110 : -110}%) rotate(${d === "approved" ? 8 : -8}deg)`; el.style.opacity = 0;
+  const [ok] = await Promise.all([save(w.id, d), new Promise((r) => setTimeout(r, 240))]);
+  if (ok) { votes[w.id] = d; past.push([w, before]); order.shift(); say(`${w.title}: ${d === "approved" ? "yes" : "no"}`); }
+  busy = false; tally(); drawDeck();
+}
+async function undo() {
+  const last = past.at(-1); if (!last || busy) return; busy = true;
+  const [w, before] = last;
+  if (await save(w.id, before)) { past.pop(); before === "pending" ? delete votes[w.id] : votes[w.id] = before; order = [w, ...order.filter((x) => x !== w)]; say(`${w.title}: undone`); }
+  busy = false; tally(); drawDeck();
+}
+function drawWall() {
+  const l = list();
+  $("wall").innerHTML = colls.map((c) => { const m = l.filter((w) => w.collection === c); return m.length ? `<h2>${esc(c)}<small>${m.length}</small></h2><div class="grid">${m.map((w) => `<button class="tile" data-id="${esc(w.id)}"><img loading="lazy" src="${w.img}" alt=""><span><b>${esc(w.title)}</b><em class="${vote(w)}">${{ approved: "Yes", rejected: "No", pending: "" }[vote(w)]}</em></span></button>`).join("")}</div>` : ""; }).join("") || `<div class="empty"><div class="t">No pictures here yet</div></div>`;
+}
+const MOVES = ["in", "left", "out", "rise", "right", "sway"]; let eye = null, timer = 0;
+function openShow(id) {
+  let l = list(); if (!l.length) l = inColl();
+  $("show").innerHTML = l.map((w, i) => `<section class="slide" data-id="${esc(w.id)}" style="--m:${MOVES[i % 6]}"><img ${i ? 'loading="lazy"' : ""} src="${w.img}" alt="${esc(w.title)}"><div><div class="t">${esc(w.title)}</div><div class="s">${esc(sub(w))}</div></div></section>`).join("");
+  $("show").hidden = $("bar").hidden = false; $("show").focus();
+  eye?.disconnect(); eye = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { root: $("show"), threshold: .5 });
+  for (const s of $("show").children) eye.observe(s);
+  $("show").scrollTop = 0; if (id) [...$("show").children].find((s) => s.dataset.id === id)?.scrollIntoView();
+  wake();
+}
+function closeShow() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); eye?.disconnect(); clearTimeout(timer); document.body.classList.remove("calm"); $("show").hidden = $("bar").hidden = true; $("show").innerHTML = ""; }
+function wake() { document.body.classList.remove("calm"); clearTimeout(timer); if (!$("show").hidden) timer = setTimeout(() => document.body.classList.add("calm"), 3000); }
+for (const t of ["pointermove", "pointerdown", "keydown"]) addEventListener(t, wake, { passive: true });
+function fill() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch?.(() => { $("full").hidden = true; }); if (!p) $("full").hidden = true; }
+function tally() { const l = inColl(), n = (d) => l.filter((w) => vote(w) === d).length; $("tally").textContent = `${n("approved")} yes, ${n("rejected")} no, ${n("pending")} to go`; }
+function draw() { order = list(); tally(); $("deck").hidden = mode !== "deck"; $("wall").hidden = mode !== "wall"; for (const b of $("modes").children) b.setAttribute("aria-pressed", b.dataset.m === mode); mode === "wall" ? drawWall() : drawDeck(); }
+
+$("modes").onclick = (e) => { const m = e.target.dataset.m; if (!m) return; if (m === "show") return openShow(); mode = m; draw(); };
+$("coll").onchange = $("pick").onchange = draw;
+$("yes").onclick = () => decide("approved"); $("no").onclick = () => decide("rejected"); $("undo").onclick = undo;
+$("wall").onclick = (e) => { const t = e.target.closest(".tile"); if (t) openShow(t.dataset.id); };
+$("close").onclick = closeShow; $("full").onclick = fill;
+addEventListener("keydown", (e) => {
+  if (e.target.matches("select")) return;
+  if (!$("show").hidden) { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); $("show").scrollBy({ top: d * innerHeight, behavior: "smooth" }); } else if (e.key === "Escape") closeShow(); else if (e.key === "f") fill(); return; }
+  if (mode !== "deck") return;
+  if (e.key === "ArrowRight") decide("approved"); else if (e.key === "ArrowLeft") decide("rejected"); else if (e.key === "z") undo();
+});
+const changed = () => { tally(); if (mode === "wall") drawWall(); else if (!busy) { const front = order[0]; order = list(); if (front && order.includes(front)) order = [front, ...order.filter((w) => w !== front)]; if (order[0] !== front || !past.length) drawDeck(); } };
+(async () => {
+  draw();
+  const local = () => { canSave = true; try { votes = JSON.parse(localStorage.getItem("siema-votes")) ?? {}; } catch {} say("Choices made here stay on this device."); draw(); };
+  if (!window.claude?.use) return local();
+  say("Opening your saved choices…");
+  const slow = setTimeout(() => { if (!canSave) say("Your saved choices are slow to open. You can browse meanwhile."); }, 10000);
+  db = await window.claude.use("db"); if (!db) { clearTimeout(slow); say("Choices can't be saved in this view. You can still browse."); return; }
+  db.collection("votes").onSnapshot((s) => { clearTimeout(slow); votes = Object.fromEntries(s.docs.map((d) => [d.id, d.data().decision])); if (!canSave) { canSave = true; say("Choices are saved as you go."); } changed(); }, () => say("Your saved choices can't be read now. Reload to try again."));
+})();
+</script>
