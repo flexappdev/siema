@@ -44,14 +44,23 @@ figcaption { text-align:center; max-width:60ch; flex:none; }
 .tile img { display:block; width:100%; aspect-ratio:16/10; object-fit:contain; border-radius:3px; background:var(--panel); }
 .tile span { display:flex; gap:8px; justify-content:space-between; margin-top:6px; font-size:15px; }
 .tile em { font-style:normal; flex:none; color:var(--soft); } .tile em.approved { color:var(--yes); } .tile em.rejected { color:#ec7a6f; }
+/* table */
+#table { height:100%; overflow-y:auto; padding-bottom:24px; }
+table { width:100%; border-collapse:collapse; } th { position:sticky; top:0; z-index:1; background:var(--room); text-align:left; font-size:14px; color:var(--soft); padding:8px; }
+td { padding:8px; border-top:1px solid var(--line); vertical-align:middle; } td img { display:block; width:96px; aspect-ratio:16/10; object-fit:contain; background:var(--panel); border-radius:3px; }
+td button { all:unset; cursor:pointer; font-weight:600; padding:10px 0; } td button:focus-visible { outline:3px solid var(--paper); }
+td small { display:block; color:var(--soft); font-size:14px; } .q { color:#e6b45c; } .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
 /* show */
 #show { position:fixed; inset:0; z-index:20; background:#0c0d0f; overflow-y:auto; scroll-snap-type:y mandatory; scrollbar-width:none; }
 .slide { height:100%; scroll-snap-align:start; position:relative; overflow:hidden; }
 .slide img { width:100%; height:100%; object-fit:contain; display:block; }
 .slide.on img { animation:var(--m) 16s ease-in-out infinite alternate; }
-.slide > div { position:absolute; left:0; right:0; bottom:0; padding:40px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px)); background:linear-gradient(#0c0d0f00,#0c0d0fd9); transition:opacity .6s; }
+.slide > div { position:absolute; left:0; right:0; bottom:0; padding:40px max(20px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px)); background:linear-gradient(#0c0d0f00,#0c0d0fd9); transition:opacity .6s; }
 #bar { position:fixed; z-index:21; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); display:flex; gap:8px; transition:opacity .6s; }
-.calm #bar:not(:focus-within),.calm .slide > div { opacity:0; }
+#votes { position:fixed; z-index:21; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transition:opacity .6s; pointer-events:none; } #votes button { pointer-events:auto; } #votes[hidden] { display:none; }
+#votes button[aria-pressed=true] { outline:3px solid var(--paper); outline-offset:2px; background:inherit; color:#fff; } #votes .yes[aria-pressed=true] { background:#2f7a52; } #votes .no[aria-pressed=true] { background:#a8352b; }
+.calm #bar:not(:focus-within),.calm #votes:not(:focus-within),.calm .slide > div { opacity:0; }
+.calm #bar:not(:focus-within) button,.calm #votes:not(:focus-within) button { pointer-events:none; }
 @keyframes in { from{transform:scale(1)} to{transform:scale(1.05)} }
 @keyframes out { from{transform:scale(1.05)} to{transform:scale(1)} }
 @keyframes left { from{transform:scale(1.04) translateX(1%)} to{transform:scale(1.04) translateX(-1%)} }
@@ -59,27 +68,29 @@ figcaption { text-align:center; max-width:60ch; flex:none; }
 @keyframes rise { from{transform:scale(1.04) translateY(1%)} to{transform:scale(1.04) translateY(-1%)} }
 @keyframes sway { from{transform:scale(1.02) rotate(-.3deg)} to{transform:scale(1.04) rotate(.3deg)} }
 #note { min-height:1.4em; margin:0; color:var(--soft); font-size:14px; text-align:center; padding-bottom:8px; }
-@media (max-width:520px) { h1{font-size:28px} .modes button{padding:0 11px} .t{font-size:23px} .filters select{flex:1 1 40%} #tally{width:100%} }
+@media (max-width:520px) { h1{font-size:28px} .modes{margin-left:0;width:100%} .modes button{flex:1;padding:0 4px} .wide{display:none} td img{width:76px} .t{font-size:23px} .filters select{flex:1 1 40%} #tally{width:100%} }
 @media (prefers-reduced-motion:reduce) { .slide.on img{animation:none} .card.go{transition:none} }
 </style>
 <div class="app">
   <header>
     <h1>Siema</h1>
-    <div class="modes" id="modes"><button data-m="deck" aria-pressed="true">Swipe</button><button data-m="wall" aria-pressed="false">Browse</button><button data-m="show" aria-pressed="false">Full screen</button></div>
+    <div class="modes" id="modes"><button data-m="show">Scroll</button><button data-m="tv">TV</button><button data-m="deck" aria-pressed="true">Swipe</button><button data-m="wall" aria-pressed="false">Grid</button><button data-m="table" aria-pressed="false">Table</button></div>
     <div class="filters">
       <select id="coll" aria-label="Collection"></select>
-      <select id="pick" aria-label="Which pictures"><option value="pending">Not decided</option><option value="all">All</option><option value="approved">Yes</option><option value="rejected">No</option></select>
+      <select id="pick" aria-label="Which pictures"><option value="all">All pictures</option><option value="good">Passed the check</option><option value="weak">Needs a redo</option><option value="pending">Not decided</option><option value="approved">Yes</option><option value="rejected">No</option></select>
       <span id="tally"></span>
     </div>
   </header>
   <main>
     <div id="deck"><div class="stack" id="stack"></div><div class="acts" id="acts"><button class="no" id="no">No</button><button id="undo">Undo</button><button class="yes" id="yes">Yes</button></div></div>
     <div id="wall" hidden></div>
+    <div id="table" hidden></div>
   </main>
   <p id="note" role="status"></p>
 </div>
 <div id="show" tabindex="-1" hidden></div>
-<div id="bar" hidden><button id="full">Fill the screen</button><button id="close">Close</button></div>
+<div id="bar" hidden><button id="play"></button><button id="full">Fill the screen</button><button id="close">Close</button></div>
+<div id="votes" class="acts" hidden><button class="no" id="sno">No</button><button class="yes" id="syes">Yes</button></div>
 <script type="application/json" id="works">__WORKS__</script>
 <script>
 const $ = (id) => document.getElementById(id), works = JSON.parse($("works").textContent);
@@ -89,12 +100,15 @@ let mode = "deck", votes = {}, db = null, canSave = false, past = [], busy = fal
 const vote = (w) => votes[w.id] ?? "pending";
 const say = (t) => { $("note").textContent = t; };
 const inColl = () => works.filter((w) => $("coll").value === "all" || w.collection === $("coll").value);
-const list = () => inColl().filter((w) => $("pick").value === "all" || vote(w) === $("pick").value);
+const PICK = { all: () => true, good: (w) => !w.qa, weak: (w) => !!w.qa };
+const list = () => { const p = $("pick").value; return inColl().filter(PICK[p] ?? ((w) => vote(w) === p)); };
+const redo = (w) => w.qa ? `<div class="s q">Needs a redo: ${esc(w.qa)}</div>` : "";
+const WORD = { approved: "Yes", rejected: "No", pending: "" };
 const sub = (w) => [w.n ? `No. ${w.n}` : "", w.sub].filter(Boolean).join(" · ");
 
 $("coll").innerHTML = `<option value="all">All collections (${works.length})</option>` + colls.map((c) => `<option value="${esc(c)}">${esc(c)} (${works.filter((w) => w.collection === c).length})</option>`).join("");
 
-const card = (w, cls) => `<figure class="card ${cls}"><img src="${w.img}" width="${w.w}" height="${w.h}" style="height:auto" alt="${esc(w.title)}" draggable="false"><figcaption><div class="t">${esc(w.title)}</div><div class="s">${esc(sub(w))}</div><div class="s">${esc(w.collection)}</div></figcaption><b class="stamp y">Yes</b><b class="stamp n">No</b></figure>`;
+const card = (w, cls) => `<figure class="card ${cls}"><img src="${w.img}" width="${w.w}" height="${w.h}" style="height:auto" alt="${esc(w.title)}" draggable="false"><figcaption><div class="t">${esc(w.title)}</div><div class="s">${esc(sub(w))}</div><div class="s">${esc(w.collection)}</div>${redo(w)}</figcaption><b class="stamp y">Yes</b><b class="stamp n">No</b></figure>`;
 let order = []; // what the deck is showing, front first
 function drawDeck() {
   $("acts").hidden = !order.length && !past.length;
@@ -137,40 +151,60 @@ async function undo() {
 }
 function drawWall() {
   const l = list();
-  $("wall").innerHTML = colls.map((c) => { const m = l.filter((w) => w.collection === c); return m.length ? `<h2>${esc(c)}<small>${m.length}</small></h2><div class="grid">${m.map((w) => `<button class="tile" data-id="${esc(w.id)}"><img loading="lazy" src="${w.img}" alt=""><span><b>${esc(w.title)}</b><em class="${vote(w)}">${{ approved: "Yes", rejected: "No", pending: "" }[vote(w)]}</em></span></button>`).join("")}</div>` : ""; }).join("") || `<div class="empty"><div class="t">No pictures here yet</div></div>`;
+  $("wall").innerHTML = colls.map((c) => { const m = l.filter((w) => w.collection === c); return m.length ? `<h2>${esc(c)}<small>${m.length}</small></h2><div class="grid">${m.map((w) => `<button class="tile" data-id="${esc(w.id)}"><img loading="lazy" src="${w.img}" alt=""><span><b>${esc(w.title)}</b><em class="${vote(w)}">${WORD[vote(w)] || (w.qa ? "Redo" : "")}</em></span></button>`).join("")}</div>` : ""; }).join("") || `<div class="empty"><div class="t">No pictures here yet</div></div>`;
 }
-const MOVES = ["in", "left", "out", "rise", "right", "sway"]; let eye = null, timer = 0;
-function openShow(id) {
+function drawTable() {
+  const l = list();
+  $("table").innerHTML = l.length ? `<table><thead><tr><th>Picture</th><th>Title</th><th class="wide">Collection</th><th class="wide">Date</th><th>Choice</th></tr></thead><tbody>${l.map((w) => `<tr data-id="${esc(w.id)}"><td><img loading="lazy" src="${w.img}" alt=""></td><td><button>${esc(w.title)}</button><small>${esc(sub(w))}</small>${w.qa ? `<small class="q">Redo: ${esc(w.qa)}</small>` : ""}</td><td class="wide">${esc(w.collection)}</td><td class="wide num">${esc(w.date)}</td><td>${WORD[vote(w)] || "–"}</td></tr>`).join("")}</tbody></table>` : `<div class="empty"><div class="t">No pictures here yet</div></div>`;
+}
+const MOVES = ["in", "left", "out", "rise", "right", "sway"]; let eye = null, timer = 0, tv = false, tick = 0;
+// Scroll and TV are one view: TV turns the page by itself, and you can take over at any time.
+const cur = () => $("show").querySelector(".slide.on");
+const curWork = () => works.find((w) => w.id === cur()?.dataset.id);
+function step(d) { const s = cur() ?? $("show").firstElementChild; let n = d > 0 ? s?.nextElementSibling : s?.previousElementSibling; const wrap = !n; if (wrap) n = d > 0 && tv ? $("show").firstElementChild : null; n?.scrollIntoView({ behavior: wrap ? "auto" : "smooth" }); }
+function again() { clearTimeout(tick); if (tv && !$("show").hidden) tick = setTimeout(() => { if (!document.hidden) step(1); again(); }, 9000); }
+function setTv(on) { tv = on; $("play").textContent = on ? "Pause" : "Play"; again(); }
+function showVote() { const v = curWork() && vote(curWork()); $("syes").setAttribute("aria-pressed", v === "approved"); $("sno").setAttribute("aria-pressed", v === "rejected"); $("syes").disabled = $("sno").disabled = !canSave; }
+async function voteShow(d) {
+  const w = curWork(); if (!w || busy || !canSave) return; busy = true;
+  const next = vote(w) === d ? "pending" : d, ok = await save(w.id, next); busy = false;
+  if (!ok) { $("sno").textContent = "Not saved"; setTimeout(() => { $("sno").textContent = "No"; }, 2500); return; }
+  next === "pending" ? delete votes[w.id] : votes[w.id] = next; showVote(); tally();
+  if (next !== "pending" && curWork() === w) setTimeout(() => { if (curWork() === w) { step(1); again(); } }, 350);
+}
+function openShow(id, play = false) {
   let l = list(); if (!l.length) l = inColl();
-  $("show").innerHTML = l.map((w, i) => `<section class="slide" data-id="${esc(w.id)}" style="--m:${MOVES[i % 6]}"><img ${i ? 'loading="lazy"' : ""} src="${w.img}" alt="${esc(w.title)}"><div><div class="t">${esc(w.title)}</div><div class="s">${esc(sub(w))}</div></div></section>`).join("");
-  $("show").hidden = $("bar").hidden = false; $("show").focus();
-  eye?.disconnect(); eye = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { root: $("show"), threshold: .5 });
+  $("show").innerHTML = l.map((w, i) => `<section class="slide" data-id="${esc(w.id)}" style="--m:${MOVES[i % 6]}"><img ${i ? 'loading="lazy"' : ""} src="${w.img}" alt="${esc(w.title)}"><div><div class="t">${esc(w.title)}</div><div class="s">${esc(sub(w))}</div>${redo(w)}</div></section>`).join("");
+  $("show").hidden = $("bar").hidden = $("votes").hidden = false; $("show").focus();
+  eye?.disconnect(); eye = new IntersectionObserver((es) => { es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)); showVote(); again(); }, { root: $("show"), threshold: .5 });
   for (const s of $("show").children) eye.observe(s);
   $("show").scrollTop = 0; if (id) [...$("show").children].find((s) => s.dataset.id === id)?.scrollIntoView();
-  wake();
+  setTv(play); showVote(); wake();
 }
-function closeShow() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); eye?.disconnect(); clearTimeout(timer); document.body.classList.remove("calm"); $("show").hidden = $("bar").hidden = true; $("show").innerHTML = ""; }
+function closeShow() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); eye?.disconnect(); clearTimeout(timer); clearTimeout(tick); tv = false; document.body.classList.remove("calm"); $("show").hidden = $("bar").hidden = $("votes").hidden = true; $("show").innerHTML = ""; draw(); }
 function wake() { document.body.classList.remove("calm"); clearTimeout(timer); if (!$("show").hidden) timer = setTimeout(() => document.body.classList.add("calm"), 3000); }
 for (const t of ["pointermove", "pointerdown", "keydown"]) addEventListener(t, wake, { passive: true });
 function fill() { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); p?.catch?.(() => { $("full").hidden = true; }); if (!p) $("full").hidden = true; }
 function tally() { const l = inColl(), n = (d) => l.filter((w) => vote(w) === d).length; $("tally").textContent = `${n("approved")} yes, ${n("rejected")} no, ${n("pending")} to go`; }
-function draw() { order = list(); tally(); $("deck").hidden = mode !== "deck"; $("wall").hidden = mode !== "wall"; for (const b of $("modes").children) b.setAttribute("aria-pressed", b.dataset.m === mode); mode === "wall" ? drawWall() : drawDeck(); }
+function draw() { order = list(); tally(); $("deck").hidden = mode !== "deck"; $("wall").hidden = mode !== "wall"; $("table").hidden = mode !== "table"; for (const b of $("modes").children) b.setAttribute("aria-pressed", b.dataset.m === mode); mode === "wall" ? drawWall() : mode === "table" ? drawTable() : drawDeck(); }
 
-$("modes").onclick = (e) => { const m = e.target.dataset.m; if (!m) return; if (m === "show") return openShow(); mode = m; draw(); };
+$("modes").onclick = (e) => { const m = e.target.dataset.m; if (!m) return; if (m === "show" || m === "tv") return openShow(null, m === "tv"); mode = m; draw(); };
 $("coll").onchange = $("pick").onchange = draw;
 $("yes").onclick = () => decide("approved"); $("no").onclick = () => decide("rejected"); $("undo").onclick = undo;
 $("wall").onclick = (e) => { const t = e.target.closest(".tile"); if (t) openShow(t.dataset.id); };
+$("table").onclick = (e) => { const t = e.target.closest("tr[data-id]"); if (t) openShow(t.dataset.id); };
+$("play").onclick = () => setTv(!tv); $("syes").onclick = () => voteShow("approved"); $("sno").onclick = () => voteShow("rejected");
 $("close").onclick = closeShow; $("full").onclick = fill;
 addEventListener("keydown", (e) => {
   if (e.target.matches("select")) return;
-  if (!$("show").hidden) { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); $("show").scrollBy({ top: d * innerHeight, behavior: "smooth" }); } else if (e.key === "Escape") closeShow(); else if (e.key === "f") fill(); return; }
+  if (!$("show").hidden) { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); again(); } else if (e.key === "y") voteShow("approved"); else if (e.key === "n") voteShow("rejected"); else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); setTv(!tv); } else if (e.key === "Escape") closeShow(); else if (e.key === "f") fill(); return; }
   if (mode !== "deck") return;
   if (e.key === "ArrowRight") decide("approved"); else if (e.key === "ArrowLeft") decide("rejected"); else if (e.key === "z") undo();
 });
-const changed = () => { tally(); if (mode === "wall") drawWall(); else if (!busy) { const front = order[0]; order = list(); if (front && order.includes(front)) order = [front, ...order.filter((w) => w !== front)]; if (order[0] !== front || !past.length) drawDeck(); } };
+const changed = () => { tally(); if (!$("show").hidden) return showVote(); if (mode === "wall") drawWall(); else if (mode === "table") drawTable(); else if (!busy) { const front = order[0]; order = list(); if (front && order.includes(front)) order = [front, ...order.filter((w) => w !== front)]; if (order[0] !== front || !past.length) drawDeck(); } };
 (async () => {
-  draw();
-  const local = () => { canSave = true; try { votes = JSON.parse(localStorage.getItem("siema-votes")) ?? {}; } catch {} say("Choices made here stay on this device."); draw(); };
+  draw(); openShow(null, location.hash === "#tv");
+  const local = () => { canSave = true; try { votes = JSON.parse(localStorage.getItem("siema-votes")) ?? {}; } catch {} say("Choices made here stay on this device."); draw(); showVote(); };
   if (!window.claude?.use) return local();
   say("Opening your saved choices…");
   const slow = setTimeout(() => { if (!canSave) say("Your saved choices are slow to open. You can browse meanwhile."); }, 10000);

@@ -68,7 +68,7 @@ RED = (176, 48, 40)
 
 STYLE = ("loose ink and watercolour sketch, expressive pen line work, soft watercolor washes, "
          "cream paper, white unpainted edges, illustrated sketchbook, warm sepia and muted blue")
-NEGATIVE = "text, letters, words, signature, watermark, frame, border, photo, 3d render, cgi, blurry, deformed"
+NEGATIVE = "nude, nudity, naked, topless, bare chest, cleavage, revealing clothes, text, letters, words, signature, watermark, frame, border, photo, 3d render, cgi, blurry, deformed"
 
 
 def slugify(s: str) -> str:

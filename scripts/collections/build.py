@@ -33,12 +33,18 @@ MIN_WIDTH = 640  # smaller files are thumbnails, too soft to show full screen
 def daily():
     for man in sorted(DAILY.glob("20??-??-??/manifest.json")):
         d = json.loads(man.read_text())
+        # qa.json holds my own check notes: {rank: {note, hide?}}. Mat's yes/no stays separate.
+        qf = man.parent / "qa.json"
+        qa = json.loads(qf.read_text()) if qf.exists() else {}
         for it in d["items"]:
             if not it.get("image"):
                 continue
+            q = qa.get(str(it["rank"]), {})
+            if q.get("hide"):
+                continue
             master = man.parent / (it.get("master") or it["image"])
             yield dict(id=f"top100-{it['rank']:03d}", collection=it["series"], n=it["rank"], title=it["title"],
-                       sub=it.get("subtitle", ""), date=d["date"],
+                       sub=it.get("subtitle", ""), date=d["date"], qa=q.get("note", ""),
                        src=master if master.exists() else man.parent / it["image"])
 
 
