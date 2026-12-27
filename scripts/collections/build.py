@@ -31,7 +31,14 @@ MIN_WIDTH = 640  # smaller files are thumbnails, too soft to show full screen
 
 
 def daily():
-    for man in sorted(DAILY.glob("20??-??-??/manifest.json")):
+    """Newest version of each picture. A remake gets its own id, so a yes/no on the old one doesn't carry over."""
+    sets = sorted(DAILY.glob("20??-??-??/manifest.json"))
+    first = {}
+    for man in sets:
+        for it in json.loads(man.read_text())["items"]:
+            first.setdefault(it["rank"], man)
+    shown = set()
+    for man in reversed(sets):
         d = json.loads(man.read_text())
         # qa.json holds my own check notes: {rank: {note, hide?}}. Mat's yes/no stays separate.
         qf = man.parent / "qa.json"
@@ -40,10 +47,12 @@ def daily():
             if not it.get("image"):
                 continue
             q = qa.get(str(it["rank"]), {})
-            if q.get("hide"):
+            if q.get("hide") or it["rank"] in shown:
                 continue
+            shown.add(it["rank"])
+            remake = "" if first[it["rank"]] == man else f"-r{man.parent.name.replace('-', '')}"
             master = man.parent / (it.get("master") or it["image"])
-            yield dict(id=f"top100-{it['rank']:03d}", collection=it["series"], n=it["rank"], title=it["title"],
+            yield dict(id=f"top100-{it['rank']:03d}{remake}", collection=it["series"], n=it["rank"], title=it["title"],
                        sub=it.get("subtitle", ""), date=d["date"], qa=q.get("note", ""),
                        src=master if master.exists() else man.parent / it["image"])
 

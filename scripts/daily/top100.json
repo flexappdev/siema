@@ -55,7 +55,7 @@
     {"rank": 49, "series": "Polish Landmarks", "title": "Stare Miasto", "subtitle": "Warszawa", "caption": "Rebuilt from backups.", "subject": "Warsaw Old Town market square with colourful tenement houses and the mermaid statue"},
     {"rank": 50, "series": "Polish Landmarks", "title": "Pałac Kultury", "subtitle": "Warszawa", "caption": "A gift nobody could return.", "subject": "the Palace of Culture and Science tower in Warsaw with trams and modern skyscrapers around"},
     {"rank": 51, "series": "Polish Landmarks", "title": "Łazienki", "subtitle": "Warszawa", "caption": "Peacocks: senior stakeholders.", "subject": "the Palace on the Isle in Lazienki park Warsaw reflected in a lake, peacocks on the lawn"},
-    {"rank": 52, "series": "Polish Landmarks", "title": "Rynek", "subtitle": "Wrocław", "caption": "Spot the dwarf. There are 600 of them.", "subject": "Wroclaw market square with the gothic town hall and small bronze dwarf statues on the pavement"},
+    {"rank": 52, "series": "Polish Landmarks", "title": "Rynek", "subtitle": "Wrocław", "caption": "Spot the dwarf. There are hundreds.", "subject": "Wroclaw market square with the gothic town hall and small bronze dwarf statues on the pavement"},
     {"rank": 53, "series": "Polish Landmarks", "title": "Wieliczka", "subtitle": "Kopalnia soli", "caption": "Underground cathedral. Mined, not minted.", "subject": "the Chapel of St Kinga carved from salt deep in Wieliczka salt mine with salt chandeliers"},
     {"rank": 54, "series": "Polish Landmarks", "title": "Krupówki", "subtitle": "Zakopane", "caption": "Oscypek-driven development.", "subject": "Krupowki street in Zakopane with wooden highlander houses, sheep cheese stalls and mountains behind"},
     {"rank": 55, "series": "Polish Landmarks", "title": "Giewont", "subtitle": "Tatry", "caption": "The sleeping knight. Still on standby.", "subject": "Giewont mountain with an iron cross on the summit seen from a meadow with a wooden hut"},
@@ -93,7 +93,7 @@
 
     {"rank": 86, "series": "History in Sketches", "title": "Konstytucja 3 Maja", "subtitle": "1791", "caption": "Europe's first written spec.", "subject": "a jubilant procession carrying the king through a Warsaw street after the constitution vote, after Matejko"},
     {"rank": 87, "series": "History in Sketches", "title": "Odsiecz Wiedeńska", "subtitle": "1683", "caption": "Winged hussars: the original hotfix.", "subject": "Polish winged hussars charging down a hill towards Vienna"},
-    {"rank": 88, "series": "History in Sketches", "title": "Maria Skłodowska-Curie", "subtitle": "Paryż, 1903", "caption": "Two Nobels. Zero hype.", "subject": "Marie Curie working in a cluttered laboratory with glowing glass tubes"},
+    {"rank": 88, "series": "History in Sketches", "title": "Maria Skłodowska-Curie", "subtitle": "Paryż, 1903 i 1911", "caption": "Two Nobels. Zero hype.", "subject": "Marie Curie working in a cluttered laboratory with glowing glass tubes"},
     {"rank": 89, "series": "History in Sketches", "title": "Chopin", "subtitle": "Żelazowa Wola", "caption": "Composing without a single plugin.", "subject": "Frederic Chopin at a piano in a manor house parlour with candles"},
     {"rank": 90, "series": "History in Sketches", "title": "Enigma", "subtitle": "Rejewski, 1932", "caption": "Cracked before it was cool.", "subject": "three young Polish mathematicians working over an Enigma machine and paper notes"},
     {"rank": 91, "series": "History in Sketches", "title": "Solidarność", "subtitle": "Stocznia Gdańska, 1980", "caption": "Ten million users. No marketing budget.", "subject": "striking shipyard workers at a gate decorated with flowers and banners"},
@@ -105,6 +105,6 @@
     {"rank": 97, "series": "History in Sketches", "title": "Stanisław Lem", "subtitle": "Kraków", "caption": "Predicted it all. Shrugged.", "subject": "a science fiction writer at a typewriter surrounded by robots and space sketches"},
     {"rank": 98, "series": "History in Sketches", "title": "Małysz", "subtitle": "Zakopane, 2001", "caption": "Long jump, short deadline.", "subject": "a ski jumper flying over a packed stadium with flags in the snow"},
     {"rank": 99, "series": "History in Sketches", "title": "Euro 2012", "subtitle": "Warszawa", "caption": "Everyone's a product manager at the pub.", "subject": "football fans with red and white scarves celebrating in a Warsaw fan zone at night"},
-    {"rank": 100,"series": "History in Sketches", "title": "Siema 2026", "subtitle": "Kraków", "caption": "Sto lat, Siema.", "subject": "a sketch artist painting on an easel in Krakow market square at sunset, surrounded by all the people and places of Poland"}
+    {"rank": 100,"series": "History in Sketches", "title": "Siema 2026", "subtitle": "Kraków", "caption": "Sto lat, Siema.", "subject": "a sketch artist painting on an easel in Krakow market square at sunset"}
   ]
 }

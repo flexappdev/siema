@@ -138,9 +138,10 @@ def comfy_free() -> None:
 
 
 def generate(entry: dict, workdir: Path, seed: int, attempts: int = 3) -> tuple[Path, str, dict]:
-    prompt = f"{STYLE}, {entry['subject']}"
+    prompt = f"{entry['prompt']}, {STYLE}" if entry.get("prompt") else f"{STYLE}, {entry['subject']}"
+    negative = ", ".join(filter(None, [NEGATIVE, entry.get("negative")]))
     workdir.mkdir(parents=True, exist_ok=True)
-    cmd = [IMAGAI, prompt, "--negative", NEGATIVE, "--profile", "quality", "--aspect", "16:9",
+    cmd = [IMAGAI, prompt, "--negative", negative, "--profile", "quality", "--aspect", "16:9",
            "--seed", str(seed), "--output", str(workdir), "--filename-prefix", slugify(entry["title"]), "--json"]
     err = ""
     for n in range(1, attempts + 1):
@@ -296,28 +297,64 @@ def rebuild_index() -> dict:
 
 # ---------- main ----------
 
-def run(date: str, count: int, force: bool) -> dict:
+def save_set(man_path: Path, date: str, items: list[dict]) -> dict:
+    series = sorted({it["series"] for it in items})
+    counts = {k: sum(1 for it in items if it["source"] == k) for k in ("chatgpt", "generated")}
+    manifest = {"id": date, "date": date, "slug": "siema", "title": f"Top 100 Siema · {' · '.join(series)}",
+                "theme": " · ".join(series), "counts": counts,
+                "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "items": items}
+    save_json(man_path, manifest)
+    return manifest
+
+
+def load_top() -> list[dict]:
+    """Top 100 entries, with the tighter prompts from retries.json laid over them."""
+    retries = load_json(HERE / "retries.json", {"items": {}})["items"]
+    return [e | retries.get(str(e["rank"]), {}) for e in load_json(TOP100, {})["items"]]
+
+
+def parse_ranks(text: str) -> list[int]:
+    """'6,7,28,85-100' -> ranks; 'retries' -> every rank in retries.json."""
+    if text == "retries":
+        return sorted(int(k) for k in load_json(HERE / "retries.json", {"items": {}})["items"])
+    out = []
+    for part in text.split(","):
+        a, _, b = part.partition("-")
+        out += range(int(a), int(b or a) + 1)
+    return out
+
+
+def run(date: str, count: int, force: bool, ranks: list[int] | None = None, until: str = "") -> dict:
     day_dir = OUT_ROOT / date
     man_path = day_dir / "manifest.json"
-    if man_path.exists() and not force:
+    kept = load_json(man_path, {"items": []})["items"] if ranks else []  # a named run resumes
+    if man_path.exists() and not force and not ranks:
         print(f"set {date} exists — rebuilding feed only")
         return load_json(man_path, {})
 
-    top = load_json(TOP100, {})["items"]
+    top = load_top()
     progress = load_json(STATE / "progress.json", {"done": []})
     done = set(progress["done"])
     if force and man_path.exists():  # re-running a day frees its ranks
         done -= {it["rank"] for it in load_json(man_path, {"items": []})["items"]}
-    todo = [e for e in top if e["rank"] not in done][:count]
+    if ranks:
+        have = set() if force else {it["rank"] for it in kept}
+        kept = [it for it in kept if it["rank"] in have]
+        todo = [e for e in top if e["rank"] in ranks and e["rank"] not in have]
+    else:
+        todo = [e for e in top if e["rank"] not in done][:count]
     if not todo:
-        print("Top 100 complete — nothing to do")
+        print("Nothing to do: every picture asked for is made")
         return {}
 
-    items = []
+    items, manifest = list(kept), {}
     day_dir.mkdir(parents=True, exist_ok=True)
     for i, e in enumerate(todo, 1):
+        if until and dt.datetime.now().isoformat(timespec="minutes") >= until:
+            print(f"stopped at {until}")
+            break
         slug = slugify(e["title"])
-        fname = f"{i:02d}-{slug}.png"
+        fname = f"{e['rank']:03d}-{slug}.png" if ranks else f"{i:02d}-{slug}.png"
         dst = day_dir / fname
         seed = int(date.replace("-", "")) * 100 + e["rank"]
         src = library_lookup(e["library"]) if e.get("library") else None
@@ -356,17 +393,11 @@ def run(date: str, count: int, force: bool) -> dict:
             "gen": gen,
         })
 
+        manifest = save_set(man_path, date, items)  # after each picture, so a stop loses nothing
+        progress["done"] = sorted(done | {it["rank"] for it in items})
+        save_json(STATE / "progress.json", progress)
     if not items:
         print("no items produced — manifest not written")
-        return {}
-    series = sorted({it["series"] for it in items})
-    counts = {k: sum(1 for it in items if it["source"] == k) for k in ("chatgpt", "generated")}
-    manifest = {"id": date, "date": date, "slug": "siema", "title": f"Top 100 Siema · {' · '.join(series)}",
-                "theme": " · ".join(series), "counts": counts,
-                "created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "items": items}
-    save_json(man_path, manifest)
-    progress["done"] = sorted(done | {it["rank"] for it in items})
-    save_json(STATE / "progress.json", progress)
     return manifest
 
 
@@ -376,9 +407,17 @@ def main() -> int:
     ap.add_argument("--count", type=int, default=int(os.environ.get("SIEMA_COUNT", 5)))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--feed-only", action="store_true")
+    ap.add_argument("--ranks", type=parse_ranks, help="make these ranks: '6,7,85-100', or 'retries'")
+    ap.add_argument("--until", default="", help="start no new picture after this local time, YYYY-MM-DDTHH:MM")
+    ap.add_argument("--list", action="store_true", help="show the prompts and make nothing")
     a = ap.parse_args()
+    if a.list:
+        for e in load_top():
+            if not a.ranks or e["rank"] in a.ranks:
+                print(f"{e['rank']:>3}  {e['title']}\n     {e.get('prompt') or e['subject']}\n     check: {e.get('check', '-')}")
+        return 0
     if not a.feed_only:
-        run(a.date, a.count, a.force)
+        run(a.date, a.count, a.force, a.ranks, a.until)
     idx = rebuild_index()
     print(f"index: {len(idx['sets'])} set(s), progress {idx['progress']['done']}/100 → {OUT_ROOT/'index.json'}")
     return 0
