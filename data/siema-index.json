@@ -132,9 +132,45 @@
       "firstSeenAt": "2026-12-11T09:29:11+00:00",
       "topicFingerprint": "2026-12-01-overture-maps-nvidia-geonemo",
       "status": "published"
+    },
+    {
+      "title": "THE TRUTH",
+      "topic": "A Siema sketch of a quiet evening going sideways: a flying saucer lifts a driver out of a wheat field. Inspired by the animated short \"The Truth\" by inkaistudio on TikTok.",
+      "sourceUrl": "https://www.tiktok.com/@inkaistudio/video/7724667228389477652",
+      "sourcePublisher": "inkaistudio (TikTok)",
+      "firstSeenAt": "2026-12-29T18:03:00+00:00",
+      "topicFingerprint": "2026-12-29-inkaistudio-the-truth-ufo",
+      "status": "published"
     }
   ],
   "paintings": [
+    {
+      "id": "2026-12-29-1803-the-truth",
+      "slug": "the-truth",
+      "title": "THE TRUTH",
+      "s3Key": "/siema/2026/12/29/2026-12-29_18-03_the-truth.webp",
+      "year": 2026,
+      "medium": "Digital pen-and-ink + watercolor sketch",
+      "description": "A Siema sketch of a quiet evening going sideways: a flying saucer lifts a driver out of a wheat field. Inspired by the animated short \"The Truth\" by inkaistudio on TikTok.",
+      "tags": [
+        "Siema",
+        "UFO",
+        "short film",
+        "homage"
+      ],
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-12-29T18:03:00+00:00",
+      "timezone": "Europe/London",
+      "topic": "A Siema sketch of a quiet evening going sideways: a flying saucer lifts a driver out of a wheat field. Inspired by the animated short \"The Truth\" by inkaistudio on TikTok.",
+      "quote": "He asked for the truth. It sent a lift.",
+      "sourceUrl": "https://www.tiktok.com/@inkaistudio/video/7724667228389477652",
+      "sourcePublisher": "inkaistudio (TikTok)",
+      "sourcePublishedAt": "2026-12-29",
+      "topicFingerprint": "2026-12-29-inkaistudio-the-truth-ufo",
+      "imageFile": "public/siema/2026/12/29/2026-12-29_18-03_the-truth.webp",
+      "prompt": "a flying saucer UFO hovering in the dusk sky above a wheat field, a bright white tractor beam cone of light shining straight down from the saucer onto one small man standing in the field with his arms slightly raised, seen from behind, a small old blue car with an open door parked beside him on a dirt track, pink evening clouds, one bright star, wide view, loose ink and watercolour sketch on cream paper; title, quote and signature lettered afterwards"
+    },
     {
       "id": "2026-12-11-0929-maps-you-can-trace",
       "slug": "maps-you-can-trace",
