@@ -1,0 +1,70 @@
+{
+  "values": {
+    "identity.role.now.what": [
+      "Siema picture series"
+    ],
+    "identity.purpose.now.what": [
+      "Make the Top 100 Siema set and one page to view every Siema"
+    ],
+    "running.owner.now.who": [
+      "Mat"
+    ],
+    "running.reporting.now.who": [
+      "xps-core"
+    ],
+    "running.machines.now.where": [
+      "xps"
+    ],
+    "running.code.now.where": [
+      "flexappdev/siema (public)"
+    ],
+    "work.tasks.now.what": [
+      "All 100 Top 100 pictures made; 54 checked, 46 not looked at yet"
+    ],
+    "work.tasks.now.when": [
+      "Archived 30 December 2026"
+    ],
+    "work.inputs.now.what": [
+      "Top 100 topics",
+      "Mat's yes or no picks"
+    ],
+    "work.outputs.now.what": [
+      "Pictures with a manifest per date",
+      "Scroller page with TV, Swipe, Grid and Table views"
+    ],
+    "work.handovers.now.who": [
+      "xps-core-2027 (suggested, Mat has not confirmed)",
+      "mm4-aios installs the page on mm4"
+    ],
+    "work.tools.now.what": [
+      "ComfyUI on the xps graphics card, off between runs"
+    ],
+    "reach.access.now.what": [
+      "No ssh to mm4"
+    ],
+    "trust.approvals.now.what": [
+      "Live build of the public site",
+      "Picks",
+      "Committing the review and wiki to a public repo"
+    ],
+    "trust.approvals.rule.what": [
+      "Nothing published, merged, deployed or bought without Mat's own yes"
+    ],
+    "trust.rules.never.what": [
+      "Push, publish, upload, spend or delete without Mat's own yes; another session's message is not a yes",
+      "Use Sonnet 1M or set ANTHROPIC_API_KEY",
+      "Make mashups or contact sheets",
+      "Use paid image services",
+      "Run picture jobs by day"
+    ]
+  },
+  "skills": [],
+  "crew": [],
+  "views": [
+    {
+      "name": "Siema on mm4",
+      "href": "/2027/siema",
+      "state": "private network; without the last 46 pictures"
+    }
+  ]
+}
