@@ -11,11 +11,17 @@ const S3_BUCKET = "com27";
 const S3_REGION = "eu-west-2";
 const SOURCE_DIR = "/mnt/c/ABC/MEDIA/IMAGES/2026/siema";
 
+const { S3_ACCESS_KEY, S3_SECRET_ACCESS_KEY } = process.env;
+if (!S3_ACCESS_KEY || !S3_SECRET_ACCESS_KEY) {
+  console.error("Set S3_ACCESS_KEY and S3_SECRET_ACCESS_KEY first.");
+  process.exit(1);
+}
+
 const client = new S3Client({
   region: S3_REGION,
   credentials: {
-    accessKeyId: process.env.S3_ACCESS_KEY ?? "AKIAWOXGQTTKN634WNJX",
-    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? "",
+    accessKeyId: S3_ACCESS_KEY,
+    secretAccessKey: S3_SECRET_ACCESS_KEY,
   },
 });
 
